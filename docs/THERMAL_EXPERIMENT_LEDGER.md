@@ -87,6 +87,35 @@ Engineering question for the proposed next supervised trial: can the current Noc
 
 **Release blocker / preflight:** with all power removed and heater disconnected, confirm new thermistor is correctly fixed in original sensing site and insulated, heater/TCO series wiring intact, ASA duct secure and clear of hot surfaces and airflow unobstructed. Confirm an independent basis to monitor/bound TCO-body and vulnerable material temperatures in the actual geometry, including the potential hotspot and post-OFF rise. Fan-command percentage is not airflow evidence. No reinstallation of removed Sanwa probe required by this record. The 10°C nominal difference between NTC fault and TCO rating is not a measured physical margin. An actual heated test protocol and release still require a separately agreed safe envelope and verified physical prerequisites; settings are not permission to START. No automatic changes to the chosen settings or existing protections.
 
+### 28 November 2026 — AIR55 Noctua + Vishay UI6, completed 60min; AIR target NOT reached
+
+Operator supplied original `history.csv` in the AIR55 trial context after reporting persistent settings and requesting progression. [Byte-identical original](evidence/thermal/2026-11-28-AIR55-NOCTUA-VISHAY-UI6-raw.csv): 16,168 bytes, 295 data rows + header, SHA256 `76d7ac43eef78af87f9ba3bafda77f5539b375648a14579134a46070108c2774`, verified Git blob `08affa89d62761272b7ff8f8bcc72fe6e8333b8a`. Upload time context 16:30 Europe/Rome; precise wall clock START and STOP unknown. Firmware UI6 explicitly identified in earlier HTTP status, settings pause90/rearm85/hard95/AIR60 reported retained; CSV lacks firmware ID and settings metadata. Inferred AIR55/manual/60min as agreed in chat; actual timer 3600s from first prerun sample. Operator chose to proceed with Vishay as local reference and retained TCO105; no Sanwa contact probe. Preflight completion, exact mount/insulation/airflow, independent TCO/ASA temperature bounds, chamber load, ambient room temperature, physical heater voltage/current, actual fan RPM, manual observations and post-run hardware inspection not supplied. No claim that these were verified or that a prior proposed envelope was physically qualified. Source `a67fda5f2f42e9d3eb46923d9abe072f072e5caa`, CI #45878786080. No firmware or threshold changes in this record.
+
+**Method:** t=(ms-5813768)/1000; reconstruct local NTC nominal Celsius via exactly the UI6 Vishay log-R interpolation from `VishayNtcCurve.h` (CSV already contains corrected ohms; do not apply -6.8mV twice). Sum each interval dt multiplied by preceding heater_command; LogSamplingPolicy captures command/phase changes as well as periodic samples, so duty is an estimate of commanded time, not measured electrical power. Max temperature is sampled max, not unobserved peak.
+
+| Event/time from prerun | AIR °C | NTC Ω | Nominal NTC °C | Observation |
+| --- | ---: | ---: | ---: | --- |
+| 0 s | 16.23 | 140255.0 | ~17.72 | Fan command 100%, heater OFF |
+| 6 s | 16.21 | 140520.0 | ~17.67 | First heater ON |
+| 300 s | 28.05 | 11872.8 | 79.77 | ON |
+| 557.832 s | 37.11 | 8500.5 | 90.01 | First local NTC pause |
+| 562.832 s | 37.22 | 10025.1 | 84.89 | First rearm |
+| 600 s | 38.11 | 8652.2 | 89.46 | ON |
+| 1200.009 s | 43.95 | 8696.0 | 89.31 | ON |
+| 1800.026 s | 45.24 | 9310.9 | 87.18 | ON |
+| 2400 s | 45.60 | 8664.3 | 89.42 | ON |
+| 2736.370 s | 45.84 | 8395.4 | 90.41 | Max sampled NTC, pause |
+| 3000 s | 45.98 | 8586.5 | 89.70 | ON |
+| 3546.878 s | 46.18 | 8469.0 | 90.13 | Max AIR |
+| 3600 s | 46.17 | 10040.5 | 84.84 | Normal timer OFF, phase4 |
+| +30.020 s after OFF | 46.02 | 15722.2 | 71.56 | Fan100 |
+| +60 s after OFF | 45.55 | 20221.1 | 64.47 | Fan100 |
+| +90.029 s after OFF | 44.89 | 23742.0 | 60.09 | Phase5, fan command0 |
+
+127 local thermostat OFF events and 127 rearms, plus first ON and final timer OFF (128 ON intervals). First ON551.832s; 2828.966s total commanded ON in 3600s (78.58%); final 10min429.496s (71.58%). Typical later ON ~16.5s, OFF ~6s; OFF duration min5s max6.505s excluding timer cooldown. Pause samples 90.005–90.411°C; rearm max84.981°C. AIR rose only 0.57°C from40 to60min. No logged fault, all 295 AIR/NTC valid; max recorded air_age2007ms, ntc_age231ms, loop_gap40ms. RH70.81% initial, min21.31%; RH reduction does not measure drying. No sampled post-OFF rise, but unobserved peaks not excluded. Fan command100% through heat/cooldown and zero at +90.029s. No evidence beyond this final sample.
+
+**Result:** PASS for observed local thermostat hysteresis, normal timer termination and commanded cooldown; **FAIL AIR55 target** (8.82°C short), not proof of autonomous safety. Local NTC regulation is now a demonstrated limiting factor (rather than a latched historical raw-ohm guard). Compare corrected OEM 31 Oct AIR49.84 at near100% commanded duty, initial AIR17.13; old Noctua 22 Nov reached AIR45.22 before raw-ohm fault with initial AIR18.79; different sensor/limits and starting conditions confound fan comparison. At similar ambient, a rough linear heat-loss estimate using final 10min commanded duty 0.7158 and initial AIR16.23 as ambient proxy gives 0.7158*(55-16.23)/(46.18-16.23)=0.927 (~93%); not a validated prediction of attainable AIR55 or permissible NTC, as actual power, heat transfer and room temperature not measured. Raising 90°C pause alone would crowd the 95°C fault; raising hard fault or rerating TCO is not justified by this run. Next engineering decision: assess heat-transfer/airflow and losses to achieve higher chamber temperature without exceeding the presently observed local NTC envelope; compare existing geometry/airflow options and quantify the required duty. Any revised thermal envelope or hot trial requires separate reasoned review and agreement; do not automatically repeat AIR55 or increase temperatures. No Sanwa reinstallation requested. Preserve source, settings, TCO and main unchanged.
+
 ## Latest completed physical sessions and candidate
 
 | Session | Protocol / source identity | Evidence and result |
