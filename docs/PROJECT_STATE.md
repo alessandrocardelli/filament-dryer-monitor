@@ -69,7 +69,7 @@ On 1 November the operator reported persistence and START/STOP functioning with 
 - AIR rose only49.61→49.82°C between50–60min: near-plateau in those conditions, not a global ceiling. Ambient ~16°C is the operator's retrospective estimate, not an independent trace; initial AIR17.13°C was inside the box. A guaranteed ambient25°C prediction is unsupported.
 - Exact board image and CSV metadata remain uncertain; flash use is95%. Do not reconstruct missing observations retroactively.
 
-**Next action:** evaluate heat-transfer/airflow and heat-loss improvements to reach AIR55 within the currently observed local NTC envelope. UI6 90/85/95/60 yielded AIR46.18°C with ~72% final duty, and the historical OEM near-continuous run peaked49.84°C. A simple heat-loss model suggests ~93% duty would be needed at similar ambient, not a validated prediction. No automatic threshold increase, further heater trial, firmware change or TCO change. See [28 Nov evidence](THERMAL_EXPERIMENT_LEDGER.md#28-november-2026--air55-noctua--vishay-ui6-completed-60min-air-target-not-reached).
+**Next action:** operator reports little scope for further ventilation improvements and prefers a higher NTC operating envelope. Assess suitability of the installed TCO (105°C, historically attached to flex heater) and ASA/material limits before agreeing any increase. Model suggests AIR55 might require mean NTC~107.5°C at the previous initial AIR16.23°C; proposed pause100/rearm95 is analysis only, hard fault not yet qualified. Retain 90/85/95/60 and all protections; no new heating release. See ledger post-run direction.
 
 ## Current experimental UI6 — verified source and limited physical J7 confirmation; 26 November
 
