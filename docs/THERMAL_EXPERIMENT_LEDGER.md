@@ -137,6 +137,34 @@ Operator reports new TCO installed and requests this attended trial. Intended co
 
 Source review: ThermalSettings.h permits NTC 20–150°C and requires rearm<pause<fault and AIR fault>target; HeaterProductAir.h retains independent latched fault and stale checks. 95/100/105 and 55/60 satisfy software coherence by inspection; no new execution/CI claimed. Physical preflight before START: power isolated, verify actual G4 identity, secure insulated series mounting and NTC attachment, duct clear of heater, unobstructed actual airflow, and a means to assess vulnerable material/TCO temperatures without disturbing assembly; no Sanwa reinstall required. Do not start if any prerequisite fails or temperature margin cannot be bounded. In standby enter candidate thresholds and read back thermal_limits_valid=true and valid sensors. User local START only, continuous attendance, no unattended operation. Observe AIR/NTC and actual fan at start, first local pause, 10/20/30/45/60min and until cooldown ends; STOP on fan failure, abnormal heating/odor/deformation, unexpected NTC rise, fault, or material concern; isolate power if heater does not stop or electrical hazard. Do not restart after a fault. Save original final history.csv after 90s cooldown (session_csv_final=true), expected path docs/evidence/thermal/2026-12-06-AIR55-NTC100-UI6-raw.csv; record initial AIR, ambient, actual TCO marking and preflight, anomalies, max AIR/NTC, time/duty, pause/rearm, post-OFF trend and missing observations. Candidate is not production approval. Physical preflight and specific envelope acceptance remain with operator; no physical run yet recorded.
 
+### 6 December 2026 — AIR55 NTC100 completed, target not reached
+
+Operator reports installing new TCO after D027 selection (G4A00152C intended; actual marking, insulation and local TCO/ASA temperature not independently verified). Protocol commit 61d9fe95; UI6 source a67fda5f2f42e9d3eb46923d9abe072f072e5caa, prior CI #45878786080. Intended settings 100/95/105/60°C, AIR55, 60min; UI6 and settings inferred from test context, no fresh status JSON, CSV lacks build/settings metadata. Initial attempt inadvertently used 12V supply: at approximately 10min AIR22.7°C, NTC42.9°C, 46.33kΩ, RH57.4%, heater command ON/fan100%; operator identified wrong supply and stopped/restarted with 24V. Excluded from comparative results; no raw CSV supplied for 12V. Nominal resistive power at half voltage is one quarter, not measured power.
+
+24V restart: operator dashboard snapshots ~10min AIR39.5/NTC93.3°C, 7.68kΩ, RH31.5%, ON; ~20min AIR48.2/NTC97.9°C, 6.65kΩ, RH22.3%, ON; ~30min AIR49.4/NTC99.2°C, 6.38kΩ, RH20.5%, OFF waiting NTC; fan command100% each. Screenshot times approximate; CSV is chronological authority. Operator uploaded history (1).csv after completed run, 6 Dec evening Europe/Rome; exact wall clock start unknown. [Byte-identical original](evidence/thermal/2026-12-06-AIR55-NTC100-UI6-raw.csv) 10,178 bytes, 185 data rows, SHA256 32220c82b0dcbc63a3af2260950ade4c03d6b762bc95e33dde8a0f3d65fcafb5, Git blob ff839a797f8f68248d929a3f634dee87ec137757, archive commit d0e0887266ab37a531cbe6a1af3339bc65a4c50c. Supply voltage/current, room ambient, chamber load, physical preflight, actual airflow/RPM, local material/TCO temperatures and post-test inspection not supplied; no Sanwa installed.
+
+Method: t=(ms-5375485)/1000; nominal NTC Celsius reconstructed from corrected resistance via firmware/VishayNtcCurve.h log-R interpolation, no further ADC correction. Integrate preceding heater command over each interval; sample-weighted means use zero-order hold, event-based sampling biases mean NTC (not true continuous temperature). Values:
+
+| t (s) | AIR °C | NTC °C | Event |
+| ---: | ---: | ---: | --- |
+| 0 | 17.47 | 18.28 | prerun |
+| 6 | 17.48 | ~18.27 | first ON |
+| 600 | 39.75 | 93.32 | ON |
+| 902.337 | 45.50 | ~100.06 | first NTC pause |
+| 1200.002 | 47.89 | 98.95 | ON |
+| 1800.028 | 49.30 | 99.69 | ON |
+| 2400 | 49.72 | 100.02 | OFF |
+| 2907.408 | 49.86 | 100.40 | max sampled NTC (6163.3Ω) |
+| 3000 | 49.96 | 98.79 | ON |
+| 3544.625 | 50.31 | ~94.71 | first max AIR |
+| 3600.013 | 50.25 | 99.10 | timer OFF |
+| +30 | 50.19 | 80.07 | fan100 |
+| +60 | 49.69 | 71.47 | fan100 |
+| +89.962 | 48.96 | 65.92 | fan command0 |
+| +120 | 47.77 | 64.56 | complete |
+
+69 local pause/rearm pairs; 3217.267s commanded ON / 3600.013s (89.37%); last600s 506.819s (84.47%). Last10min sample-hold means AIR50.151°C, nominal NTC95.861°C. RH62.19→18.48% minimum. All sensor-valid flags1; no logged pulse/NTC fault; max air_age3720ms, ntc_age495ms, loop_gap1817ms (single observed long gap at t1163.962s, no logged fault; investigate only if recurrent). Normal timer and commanded cooldown observed. No sampled post-OFF rise. AIR55 FAIL, local thermostat/timer/cooldown behavior PASS within observed scope. AIR max +4.13°C versus 28 Nov, initial AIR +1.24°C, so improvement not purely attributable to limit change. Also +0.47°C versus 31 Oct corrected OEM fan run. Still locally limited; final duty rose from71.58% to84.47%. Linear loss estimate using starting AIR as ambient proxy: duty needed at AIR55 ≈0.8447*(55-17.47)/(50.151-17.47)=0.970 (~97%); available nominal power margin narrow, no guarantee at cooler ambient. Local heat-transfer estimate (95.861-50.151)/(50.151-17.47)=1.399 predicts mean NTC~107.5°C at AIR55; previous run independently estimated similar value. A pause near112°C (mean about107–108°C if similar hysteresis) is a candidate for engineering review, not approved for heating. Review actual material/TCO margin and available heater power before a single useful target-capable test; retain current settings pending review. No firmware or durable design decision changed.
+
 ## Latest completed physical sessions and candidate
 
 | Session | Protocol / source identity | Evidence and result |
