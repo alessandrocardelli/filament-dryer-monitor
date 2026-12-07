@@ -165,6 +165,31 @@ Method: t=(ms-5375485)/1000; nominal NTC Celsius reconstructed from corrected re
 
 69 local pause/rearm pairs; 3217.267s commanded ON / 3600.013s (89.37%); last600s 506.819s (84.47%). Last10min sample-hold means AIR50.151°C, nominal NTC95.861°C. RH62.19→18.48% minimum. All sensor-valid flags1; no logged pulse/NTC fault; max air_age3720ms, ntc_age495ms, loop_gap1817ms (single observed long gap at t1163.962s, no logged fault; investigate only if recurrent). Normal timer and commanded cooldown observed. No sampled post-OFF rise. AIR55 FAIL, local thermostat/timer/cooldown behavior PASS within observed scope. AIR max +4.13°C versus 28 Nov, initial AIR +1.24°C, so improvement not purely attributable to limit change. Also +0.47°C versus 31 Oct corrected OEM fan run. Still locally limited; final duty rose from71.58% to84.47%. Linear loss estimate using starting AIR as ambient proxy: duty needed at AIR55 ≈0.8447*(55-17.47)/(50.151-17.47)=0.970 (~97%); available nominal power margin narrow, no guarantee at cooler ambient. Local heat-transfer estimate (95.861-50.151)/(50.151-17.47)=1.399 predicts mean NTC~107.5°C at AIR55; previous run independently estimated similar value. A pause near112°C (mean about107–108°C if similar hysteresis) is a candidate for engineering review, not approved for heating. Review actual material/TCO margin and available heater power before a single useful target-capable test; retain current settings pending review. No firmware or durable design decision changed.
 
+### 7 December 2026 — AIR55 full-duty test, near target
+
+Operator supplied history (2).csv on 7 Dec (Europe/Rome); exact run date/start wall time not supplied. Context: proposed NTC112/107/117, AIR55/60, 60min on UI6 after the 6 Dec run; exact applied thresholds, firmware readback and supply voltage/current not supplied in this session. No separate pre-run protocol was committed for this specific session: the candidate was discussed in chat and in the previous ledger result; this retrospective record does not establish that the preflight or authorization gates were satisfied. No source change. Operator reports SANWA RD701/K probe relocated to electronics compartment (not heater): compartment follows AIR trend, max 55°C; exact probe mounting and individual readings/times, measurement uncertainty and local PCB component temperatures not supplied. Intended noncontact air measurement, not a component case/junction measurement. No independent TCO/ASA temperature measurement.
+
+[Original CSV](evidence/thermal/2026-12-07-AIR55-NTC112-UI6-raw.csv) 3,870 bytes, 67 data rows, SHA256 9a470b3e578804ad8ca40842c2bb823614a8d20f43729754c939e501cc4c7113, Git blob 63b666642abf88ef8f539fd683b67855b2e59f49, archive commit 5fb807a03d0ed40f4959ef9ded3eca7c96d7617d. Method: t relative to first sample (1769733ms), nominal Celsius via firmware Vishay log-R interpolation, heater command integrated over subsequent intervals (not measured power).
+
+| t (s) | AIR °C | NTC °C | Event |
+| ---: | ---: | ---: | --- |
+| 0 | 17.37 | 18.11 | fan prerun |
+| 6 | 17.40 | ~18.10 | heater ON |
+| 600 | 39.71 | 92.49 | ON |
+| 1200 | 48.63 | 102.44 | ON |
+| 1800 | 51.85 | 106.24 | ON |
+| 2400 | 53.16 | 107.54 | ON |
+| 3000 | 53.80 | 108.24 | ON |
+| 3420 | 54.18 | 108.96 | max sampled AIR |
+| 3540 | 54.11 | 109.08 | max sampled NTC (4768.7Ω) |
+| 3600 | 54.16 | 108.94 | timer OFF |
+| +30.006 | 53.98 | 88.37 | fan100 |
+| +60.010 | 53.46 | 77.84 | fan100 |
+| +90.010 | 52.60 | 71.49 | fan0 / complete |
+| +120.018 | 51.27 | 70.06 | complete |
+
+3594.000s uninterrupted heater command ON (99.833% including prerun, 100% final10min); zero local or AIR pauses. Last10min sample-hold means AIR54.036°C, nominal NTC108.666°C. Sensor valid throughout, no logged faults, max air age1820ms, NTC age240ms, loop gap40ms. RH59.23% initial, min16.18% during cooldown (not a direct drying effectiveness measurement). Timer/cooldown behavior observed; no sampled post-OFF rise, but 60s heating sample intervals do not establish true peak. AIR55 strict target NOT reached; within 0.82°C of requested target, +3.87°C vs 6 Dec, +8.00°C vs 28 Nov. The former local limit is no longer the observed bottleneck; raising pause from proposed112 to115 cannot increase commanded duty beyond 100%. AIR increased only 0.36°C in final10min; simple exponential fits of later portions suggest asymptote around54.4–54.7°C under the observed conditions, not guaranteed steady state or universal maximum. Starting AIR is not an independent ambient reading. No need to pursue 115°C for this purpose; retaining candidate envelope is not a permanent approval. A warmer room may reach AIR55 at the same power; exact target regulation at55 not yet demonstrated, nor autonomous long-cycle safety. PCB air max55°C is a useful first measurement, not component temperature or worst-case summer qualification. Proposed next step: close practical thermal characterization without further threshold increases; review electronics thermal margin (especially OLED exact module, buzzer, local power components, longer hot cycles) and verify actual closed-loop control/fault behavior at a reachable AIR target rather than repeating an identical full-duty test. D027 TCO margin and duct temperature remain unqualified. No durable design decision or firmware change made.
+
 ## Latest completed physical sessions and candidate
 
 | Session | Protocol / source identity | Evidence and result |
