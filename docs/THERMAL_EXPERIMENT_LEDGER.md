@@ -208,6 +208,30 @@ Question: can the same Noctua/ASA/Vishay assembly regulate AIR50 with one eSUN P
 
 Preflight with power isolated: confirm unchanged insulated series TCO/NTC installation, 24V original supply, unobstructed actual fan airflow and spool clearance from heater/duct; confirm independent material/TCO margins and exact OLED/electronics suitability before multi-hour heating. Retain all independent protections. SANWA RD701/K remains in electronics compartment, free-air bead not touching PCB or metal. One ordinary spool in normal closed configuration, no added desiccant for comparison; preserve normal moisture outlet/air path; record spool mass/type and initial conditions if available. In standby confirm UI6 and exact four thermal thresholds via /api/status (thermal_limits_valid=true, valid sensors); user to explicitly agree and complete physical preflight before local START. No unattended operation. Record initial AIR/RH/NTC and SANWA; at first AIR50 transition and subsequent AIR49 rearm, and at30/60/90/120min, record SANWA and any visible filament/spool abnormalities. STOP if SANWA reaches60°C, airflow lost, abnormal odor/deformation, unexpected temperature rise/fault, or material concern; isolate power if heater fails to stop. After normal timer or STOP record post-OFF trend and 90s cooldown; save final CSV via /api/last-test.csv once session_csv_final=true, record log_truncated and ram_samples. ThermalLog.h capacity1400, 60s baseline plus transitions: a loaded thermostat may overflow even though baseline fits; preserve separate timestamped observations if flagged, no live CSV streaming during heat. Expected raw path docs/evidence/thermal/2026-12-07-PLAplus-AIR50-UI6-raw.csv (actual run date may differ). Success in this scope: AIR reaches50 and demonstrably cycles OFF at50 and ON at49, meaningful stable hold, normal timer/cooldown, no faults, acceptable observed PCB margin and spool condition. If evaluating drying quantitatively, weigh same spool cold before/after with adequate balance resolution and/or compare identical print samples; RH fall alone is not water removal. No full drying or autonomous safety claim. Pending user approval and physical preflight; no test run recorded.
 
+### 7 December 2026 — loaded PLA+ AIR50 two-hour run
+
+Operator reports completing a cycle with eSUN PLA+ spool. Prior protocol commit 7f3c0b59; intended UI6 source a67fda5f2f42e9d3eb46923d9abe072f072e5caa, AIR50/120min and 112/107/117/60°C settings; actual firmware/threshold readback, supply measurement, preflight, spool mass/material and SANWA electronics-compartment measurements for this loaded run not supplied. No claim these were confirmed. During/after the session Wi-Fi disconnected (exact time unknown). Operator reported COMPLETE, then STANDBY OLED “Go to 192.168.4.1”; access via home network failed, connection to dryer AP also failed. After advised reboot operator supplied saved CSV, consistent with LittleFS persistence; no proof of root cause, no network logs or router details. No physical fault in CSV.
+
+[Original CSV](evidence/thermal/2026-12-07-PLAplus-AIR50-UI6-raw.csv) 7324 bytes, 127 rows, SHA256 f9aab98fd1d6d215478d36f9aea60d1ee43ba74b77b13e2d86f70fec76bf4605, Git blob a22390277195a948c0479b36f82d4491dc5e1748, archive ebd2b9fa935eef1dfe610357d76ae0d734f89c67. Received 7 Dec ~17:21 Europe/Rome context, exact start time not known. t=(ms-13851819)/1000. NTC derived from corrected resistance via nominal Vishay log-R interpolation. Magnus e_s=6.112*exp(17.62*T/(243.12+T)) hPa, e=e_s*RH/100; dew=243.12*ln(e/6.112)/(17.62-ln(e/6.112)); AH=216.7*e/(273.15+T) g/m³; approximate derived local air quantities, not independent sensor data or integrated water removal.
+
+| t (s) | AIR °C | NTC °C | RH % | Dew °C | AH g/m³ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 18.95 | 19.25 | 56.09 | 10.00 | 9.09 |
+| 600 | 30.57 | 86.37 | 52.76 | 19.83 | 16.47 |
+| 1200 | 37.06 | 94.66 | 46.42 | 23.67 | 20.38 |
+| 1800 | 40.67 | 98.02 | 42.70 | 25.53 | 22.51 |
+| 2400 | 41.77 | 100.85 | 42.82 | 26.56 | 23.85 |
+| 3600 | 45.23 | 103.64 | 38.63 | 27.88 | 25.49 |
+| 5400 | 47.89 | 105.77 | 35.24 | 28.64 | 26.41 |
+| 6600 | 48.87 | 106.86 | 33.43 | 28.58 | 26.24 |
+| 7200 | 49.23 | 106.91 | 32.65 | 28.48 | 26.07 |
+| 7230.032 | 49.17 | 86.93 | 32.45 | 28.32 | 25.84 |
+| 7260.032 | 48.90 | 78.06 | 32.32 | 28.02 | 25.41 |
+| 7290.032 | 48.53 | 72.63 | 32.31 | 27.70 | 24.96 |
+| 7320.032 | 47.73 | 71.17 | 33.52 | 27.64 | 24.93 |
+
+Heater command ON continuously t6–7200 (7194s,99.917% including prerun,100% final10min); zero thermostat pauses; all validity flags1; no logged pulse/NTC faults; max loop gap40ms, air age2010ms, NTC age470ms. NTC max107.21°C at min5036.2Ω. AIR max49.23 at timer OFF; +0.36°C final10min, still rising. Fan command100 through cooldown, zero at +90.032s. No sampled post-OFF rise. AIR50 strict target NOT reached; AIR thermostat cycling NOT physically demonstrated in this run. Normal timer/cooldown and saved CSV recovery observed. Compared with prior empty full-duty AIR55 trial (45min~53.5°C), loaded response considerably slower despite slightly warmer starting AIR; initial conditions not fully controlled, cannot isolate thermal mass vs moisture evaporation vs airflow/heat losses. RH initially peaks59.79% at3min, then declines; local vapor density increases 9.09→26.07g/m³ and dew10→28.48°C, consistent with moisture release from spool/filament or other internal source; not proof of total water removed or fully dry PLA+. AH max26.43g/m³, dew max28.67°C. No independent spool mass or print result. A 15–20% RH target is not an eSUN acceptance criterion; absolute humidity/dew trends and drying duration/print quality are more useful. No further NTC increase justified because full duty. Next: diagnose and fix Wi-Fi recovery in existing experimental branch with nonheating tests; retain actual thermal evidence, then verify reachable AIR setpoint and long-cycle/material/electronics margins. No firmware changes in this record.
+
 ## Latest completed physical sessions and candidate
 
 | Session | Protocol / source identity | Evidence and result |
