@@ -232,6 +232,34 @@ Operator reports completing a cycle with eSUN PLA+ spool. Prior protocol commit 
 
 Heater command ON continuously t6–7200 (7194s,99.917% including prerun,100% final10min); zero thermostat pauses; all validity flags1; no logged pulse/NTC faults; max loop gap40ms, air age2010ms, NTC age470ms. NTC max107.21°C at min5036.2Ω. AIR max49.23 at timer OFF; +0.36°C final10min, still rising. Fan command100 through cooldown, zero at +90.032s. No sampled post-OFF rise. AIR50 strict target NOT reached; AIR thermostat cycling NOT physically demonstrated in this run. Normal timer/cooldown and saved CSV recovery observed. Compared with prior empty full-duty AIR55 trial (45min~53.5°C), loaded response considerably slower despite slightly warmer starting AIR; initial conditions not fully controlled, cannot isolate thermal mass vs moisture evaporation vs airflow/heat losses. RH initially peaks59.79% at3min, then declines; local vapor density increases 9.09→26.07g/m³ and dew10→28.48°C, consistent with moisture release from spool/filament or other internal source; not proof of total water removed or fully dry PLA+. AH max26.43g/m³, dew max28.67°C. No independent spool mass or print result. A 15–20% RH target is not an eSUN acceptance criterion; absolute humidity/dew trends and drying duration/print quality are more useful. No further NTC increase justified because full duty. Next: diagnose and fix Wi-Fi recovery in existing experimental branch with nonheating tests; retain actual thermal evidence, then verify reachable AIR setpoint and long-cycle/material/electronics margins. No firmware changes in this record.
 
+### 10 December 2026 — second loaded PLA+ AIR50 run
+
+CSV supplied 10 Dec; actual date/time of run not embedded. Context indicates planned repeat with silica gel and previously dried PLA+ spool, but actual silica presence, quantity, regeneration, mass change, spool identity, supply, preflight, exact thresholds/build and SANWA readings not explicitly confirmed. No new protocol was committed before this repeat. No new heating authorized by this analysis.
+
+[Original CSV](evidence/thermal/2026-12-10-PLAplus-AIR50-second-raw.csv): 7545 bytes, 134 records, SHA256 e146b8601272ee467b40c7836a9270df916dd7eb17bded6f219fd63a19fc8a0a; Git blob 331d71ec3359dbca5b9a599f3921afdd3d423ed8 verified before archive commit 07bca8d816200c382c6212031679c5771905737e. Time origin ms11516; NTC derived from VishayNtcCurve.h nominal log-R interpolation; humidity derived using same Magnus formula as first loaded run.
+
+| Elapsed min | AIR °C | RH % | NTC °C | Dew °C | AH g/m³ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 18.51 | 42.24 | 19.23 | 5.43 | 6.67 |
+| 10 | 31.81 | 38.91 | 87.90 | 16.11 | 12.98 |
+| 20 | 38.62 | 33.00 | 95.40 | 19.47 | 15.69 |
+| 30 | 42.18 | 30.39 | 99.04 | 21.21 | 17.27 |
+| 60 | 47.11 | 28.27 | 104.11 | 24.23 | 20.42 |
+| 90 | 49.82 | 27.56 | 106.90 | 26.09 | 22.62 |
+| 120 | 48.60 | 27.60 | 84.52 | 25.09 | 21.39 |
+| 122 | 46.58 | 29.03 | 60.44 | 24.22 | 20.44 |
+
+First loaded physical AIR50 target-triggered OFF/49 rearm demonstrated three times (command, not independently measured heater current):
+| OFF elapsed s | AIR OFF °C | ON elapsed s | AIR ON °C | OFF duration s |
+| ---: | ---: | ---: | ---: | ---: |
+| 5480.408 | 50.00 | 5583.298 | 48.99 | 102.890 |
+| 6311.308 | 50.01 | 6416.199 | 48.98 | 104.891 |
+| 7065.584 | 50.02 | 7174.510 | 48.99 | 108.926 |
+
+First target at 91min20s; regulation observed for remaining 28min40s, not an eight-hour hold. Sampled minimum after first rearm 48.02°C; AIR max50.02°C; NTC max107.02°C (5063.8Ω), no NTC threshold changes justified. 6877.293s commanded heat over7200s=95.52%; all sensor validity flags1, both fault columns0, max loop gap1ms, AIR age2008ms, NTC age497ms. Timer OFF at7200s; fan command100 until7289.999s then0, last sample7320s. No logged fault. Target cycling, timer/cooldown command sequence PASS limited to observed run. Physical autonomous safety still unqualified.
+
+Comparison with original 7 Dec first loaded CSV: initial AIR18.95 vs18.51°C, initial RH56.09 vs42.24%, initial AH9.09 vs6.67g/m³; AIR at60min45.23 vs47.11; final AH26.07 vs21.39g/m³ (-17.95%), dew28.48 vs25.09°C, RH32.65 vs27.60%. Peak AH22.90g/m³ at6311.308s, dew26.31°C. Faster heating/lower vapor density observed; no causal isolation of desiccant effect, since initial moisture conditions differ and spool previously heated. Cannot derive absorbed water or certify filament dry. Actual silica setup and PCB temperature remain missing. No Wi-Fi behavior documented for this repeat; prior reconnection defect remains open. Next priority remains cold Wi-Fi recovery diagnosis. No firmware changes or durable operational limits approved.
+
 ## Latest completed physical sessions and candidate
 
 | Session | Protocol / source identity | Evidence and result |
