@@ -4,6 +4,8 @@ State updated 2026-12-15: six-hour AIR50 CSV received, first target89min33s, 26 
 
 ## Current firmware and evidence
 
+**OLED preview work:** operator rejected UI8/UI8.1 readability; previous CI verified code but did not inspect actual framebuffer. Host-only simulator under `tools/oled_preview/` compiles unchanged Ui.h against pinned U8g2 2.36.19 and exports actual SSD1309 pixels. Execution/visual review pending; do not propose further OLED upload before reviewing its output. UI8.1 CI #49514021978 PASS (source `271dd846e950dcdacf8e8f5abb36d212014ea28c`), not evidence of readability.
+
 **UI8.1 typography revision:** Operator feedback 15 Dec: UI8 fonts difficult to read on real OLED; precise installed revision and photos not supplied. UI8.1 replaces miniature/proportional text with fixed-pitch bold X11 6x13B labels and 9x18B numbers, shortens labels and redistributes rows. No changes to application loop, control, navigation, buzzer or data; display only. Visual readability remains to be confirmed on hardware.
 
 **UI8 candidate (15 Dec, not flashed):** approved OLED redesign: large separated AIR/RH readings, selected cycle summary, rounded menu selection, drying progress from actual remaining time, current NTC/AIR thresholds on diagnostics, cooldown and completed/STOP distinction, alarm using active fault enumeration. No stale 90/85 or heater-contact Sanwa display. Disable obsolete measurement beeps but preserve periodic/post-OFF sampling. Keep original boot artwork/chime, button meanings, all thermal settings/control, fan duty and cooldown duration; ignore menu/acknowledge actions during existing cooldown to prevent the existing SETUP/SETTINGS entry from stopping the fan. Wake OLED for fault/cooldown and show final CSV status rather than checkpoint. Code8 remains ambiguous between fan command loss and watchdog; show both, no fictitious RPM. CI pending.
@@ -75,7 +77,7 @@ On 1 November the operator reported persistence and START/STOP functioning with 
 - AIR rose only49.61→49.82°C between50–60min: near-plateau in those conditions, not a global ceiling. Ambient ~16°C is the operator's retrospective estimate, not an independent trace; initial AIR17.13°C was inside the box. A guaranteed ambient25°C prediction is unsupported.
 - Exact board image and CSV metadata remain uncertain; flash use is95%. Do not reconstruct missing observations retroactively.
 
-**Next action:** verify UI8.1 build and readability of STANDBY, SETUP and SETTINGS on the physical OLED without starting a cycle. Remaining screens during next ordinary cycle; no dedicated heated repeat.
+**Next action:** execute the native OLED preview workflow, inspect actual framebuffers and layout report; then redesign using preview before any firmware upload. No thermal tests.
 
 ## Current experimental UI6 — verified source and limited physical J7 confirmation; 26 November
 

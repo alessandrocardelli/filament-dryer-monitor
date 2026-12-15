@@ -1,0 +1,24 @@
+name: OLED framebuffer preview (native U8g2)
+on:
+  push:
+    branches: [experiment/step10-heater-diagnostics-air25-2026-10-28]
+    paths: [firmware/**, tools/oled_preview/**, .github/workflows/oled-preview.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render actual Ui.h with pinned U8g2
+        run: bash tools/oled_preview/run.sh "$RUNNER_TEMP/oled-preview"
+      - name: Archive actual framebuffers and self-contained gallery
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oled-preview-${{ github.sha }}
+          path: ${{ runner.temp }}/oled-preview
+          retention-days: 30
+          if-no-files-found: error
