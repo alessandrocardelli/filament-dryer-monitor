@@ -79,7 +79,7 @@ On 1 November the operator reported persistence and START/STOP functioning with 
 - AIR rose only49.61→49.82°C between50–60min: near-plateau in those conditions, not a global ceiling. Ambient ~16°C is the operator's retrospective estimate, not an independent trace; initial AIR17.13°C was inside the box. A guaranteed ambient25°C prediction is unsupported.
 - Exact board image and CSV metadata remain uncertain; flash use is95%. Do not reconstruct missing observations retroactively.
 
-**Next action:** review coherent preview-only OLED revision with operator; no upload or firmware change until visual acceptance.
+**Next action:** review coherent actual OLED preview with operator; no upload or firmware change until visual acceptance.
 
 ## Current experimental UI6 — verified source and limited physical J7 confirmation; 26 November
 
@@ -98,3 +98,5 @@ The [complete pre-correction checkpoint](https://github.com/alessandrocardelli/f
 
 
 **Actual sparse preview:** source `6d58fbd4dbf75c13fbd70a95ac667db22e8015f3`, [CI #49526817840 PASS](https://github.com/alessandrocardelli/filament-dryer-monitor/actions/runs/49526817840), [gallery artifact](https://github.com/alessandrocardelli/filament-dryer-monitor/actions/runs/49526817840/artifacts/16870194027). 62 native frames, zero audit findings; review the actual images (not aesthetic approval). [Evidence](evidence/ui/spatial-study/run-report.txt). Study intentionally removes permanent Wi-Fi icon and main-screen progress bar, relocates setpoint and heater status to M diagnostics. User acceptance pending. Actual firmware untouched.
+
+Actual coherent-layout preview: source 691c10e752ee00f86d70e51742dde0b265dbe7fc, [native CI #49530638515](https://github.com/alessandrocardelli/filament-dryer-monitor/actions/runs/49530638515) passed, 62 native frames, zero layout audit findings. [Gallery](https://github.com/alessandrocardelli/filament-dryer-monitor/actions/runs/49530638515/artifacts/16873012680). Six representative PNGs and report preserved under evidence/ui/spatial-study. Visual preference not validated. Proposal uses Helvetica regular/bold for everyday screens, inset columns and vertically separated blocks, secondary setpoint and heater status via M, no permanent Wi-Fi icon. Firmware unchanged; no upload.

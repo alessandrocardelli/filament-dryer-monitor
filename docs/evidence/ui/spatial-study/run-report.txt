@@ -1,6 +1,6 @@
-Preview-only study source 6d58fbd4dbf75c13fbd70a95ac667db22e8015f3; CI 49526817840; job 152480419879. Unchanged deployed firmware base Ui.h. Disposable checkout overlay, no upload. 62 fixtures, zero layout audit findings. Visual preference not validated.
+Preview-only study source 691c10e752ee00f86d70e51742dde0b265dbe7fc; CI 49530638515; job 152493720558. Unchanged firmware base Ui.h. Disposable checkout overlay, no upload. 62 fixtures, zero layout audit findings. User aesthetic review pending. Previous sparse preview rejected.
 STUDY base Ui.h sha256 eaa8608462239227d4b1b8d40541aa60849aa06fff41305a49d35194aa0aa6ef
-STUDY overlay Ui.h sha256 37b2a8d28770bd8ac9feda6441ab66118dd356922a9b2e444e4800eccf3af6a8
+STUDY overlay Ui.h sha256 e5fc378d7e8e0f5efb2ef00e58a7ae189ff35d6936a97bfaf9a0fe12b86ea7ac
 FRAME boot-00 pixels=350 issues=0
 FRAME boot-01 pixels=356 issues=0
 FRAME boot-02 pixels=384 issues=0
@@ -15,44 +15,44 @@ FRAME boot-10 pixels=652 issues=0
 FRAME boot-11 pixels=654 issues=0
 FRAME boot-wordmark pixels=882 issues=0
 PASS: 721 timer values fit 55px; maximum 48px at 10:00
-FRAME standby pixels=633 issues=0
+FRAME standby pixels=946 issues=0
 FRAME firmware-id pixels=853 issues=0
-FRAME standby-offline pixels=633 issues=0
-FRAME standby-locked pixels=722 issues=0
-FRAME standby-invalid pixels=422 issues=0
-FRAME standby-edge pixels=449 issues=0
-FRAME standby-manual pixels=626 issues=0
-FRAME standby-sensor-edge pixels=463 issues=0
+FRAME standby-offline pixels=946 issues=0
+FRAME standby-locked pixels=916 issues=0
+FRAME standby-invalid pixels=454 issues=0
+FRAME standby-edge pixels=795 issues=0
+FRAME standby-manual pixels=937 issues=0
+FRAME standby-sensor-edge pixels=847 issues=0
 FRAME wifi-setup pixels=1048 issues=0
-FRAME setup-profile pixels=809 issues=0
-FRAME setup-temp pixels=888 issues=0
-FRAME setup-manual pixels=882 issues=0
-FRAME setup-duration-max pixels=835 issues=0
-FRAME settings-1 pixels=783 issues=0
-FRAME settings-2 pixels=865 issues=0
-FRAME settings-3 pixels=898 issues=0
-FRAME settings-4 pixels=930 issues=0
-FRAME settings-5 pixels=819 issues=0
-FRAME settings-6 pixels=842 issues=0
-FRAME settings-unset pixels=1060 issues=0
-FRAME drying pixels=1073 issues=0
-FRAME drying-12h pixels=1056 issues=0
-FRAME drying-0859 pixels=1156 issues=0
-FRAME drying-1111 pixels=864 issues=0
-FRAME drying-prerun pixels=1073 issues=0
-FRAME drying-air-wait pixels=1073 issues=0
-FRAME drying-ntc-wait pixels=1073 issues=0
-FRAME drying-manual-end pixels=1071 issues=0
-FRAME drying-rh-max pixels=900 issues=0
-FRAME drying-invalid pixels=763 issues=0
+FRAME setup-profile pixels=620 issues=0
+FRAME setup-temp pixels=666 issues=0
+FRAME setup-manual pixels=886 issues=0
+FRAME setup-duration-max pixels=651 issues=0
+FRAME settings-1 pixels=749 issues=0
+FRAME settings-2 pixels=648 issues=0
+FRAME settings-3 pixels=690 issues=0
+FRAME settings-4 pixels=718 issues=0
+FRAME settings-5 pixels=640 issues=0
+FRAME settings-6 pixels=670 issues=0
+FRAME settings-unset pixels=473 issues=0
+FRAME drying pixels=1177 issues=0
+FRAME drying-12h pixels=1147 issues=0
+FRAME drying-0859 pixels=1255 issues=0
+FRAME drying-1111 pixels=811 issues=0
+FRAME drying-prerun pixels=1177 issues=0
+FRAME drying-air-wait pixels=1177 issues=0
+FRAME drying-ntc-wait pixels=1177 issues=0
+FRAME drying-manual-end pixels=1144 issues=0
+FRAME drying-rh-max pixels=1156 issues=0
+FRAME drying-invalid pixels=1060 issues=0
 FRAME diagnostics pixels=861 issues=0
 FRAME diagnostics-heating pixels=857 issues=0
 FRAME diagnostics-air-wait pixels=865 issues=0
-FRAME cooling-complete pixels=1048 issues=0
-FRAME cooling-stop pixels=1045 issues=0
-FRAME complete pixels=826 issues=0
-FRAME complete-saving pixels=860 issues=0
-FRAME complete-error pixels=759 issues=0
+FRAME cooling-complete pixels=799 issues=0
+FRAME cooling-stop pixels=794 issues=0
+FRAME complete pixels=493 issues=0
+FRAME complete-saving pixels=500 issues=0
+FRAME complete-error pixels=422 issues=0
 FRAME fault-1 pixels=2166 issues=0
 FRAME fault-2 pixels=2124 issues=0
 FRAME fault-3 pixels=2173 issues=0
@@ -67,6 +67,6 @@ FRAME fault-cooled pixels=2169 issues=0
 Rendered 62 actual framebuffers
 PASS: 62 audited frames byte-identical to uninstrumented Ui.h + U8g2
 PASS: verified 62 native framebuffer / PGM / PNG conversions and distinct states
-SHA256 digest of uploaded artifact zip is 80993dff0d34dd5c68573e77ccc75143fcb65ff8445d66165a1f40735785ff79
-Artifact oled-preview-6d58fbd4dbf75c13fbd70a95ac667db22e8015f3.zip successfully finalized. Artifact ID 16870194027
-Artifact oled-preview-6d58fbd4dbf75c13fbd70a95ac667db22e8015f3 has been successfully uploaded! Final size is 124279 bytes. Artifact ID is 16870194027
+SHA256 digest of uploaded artifact zip is ff286d5e5a6dd0d6fdb899d167469e8ba8e37bca8fd8a922323324b57bd4ab93
+Artifact oled-preview-691c10e752ee00f86d70e51742dde0b265dbe7fc.zip successfully finalized. Artifact ID 16873012680
+Artifact oled-preview-691c10e752ee00f86d70e51742dde0b265dbe7fc has been successfully uploaded! Final size is 121657 bytes. Artifact ID is 16873012680
