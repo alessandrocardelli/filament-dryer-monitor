@@ -212,7 +212,8 @@ int main(int argc,char **argv) {
   capture("drying",f);
   f.remaining=43200;f.settings.cycle.durationMinutes=720;capture("drying-12h",f);
   f.remaining=9420;f.settings.cycle.durationMinutes=480;
-  f.heat=false;f.phase=3;f.wait=3;capture("drying-air-wait",f);
+  f.heat=false;f.phase=1;capture("drying-prerun",f);
+  f.phase=3;f.wait=3;capture("drying-air-wait",f);
   f.wait=2;capture("drying-ntc-wait",f);
   f.settings.cycle.material=MaterialProfile::Manual;f.remaining=1;capture("drying-manual-end",f);
   f.sensor.humidityRh=100;capture("drying-rh-max",f);

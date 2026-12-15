@@ -279,12 +279,13 @@ class Ui {
     display_.drawHLine(3, 39, 122);
     char profile[24], time[12];
     snprintf(profile, sizeof(profile), "%s %d°C",
-             MaterialPresets::label(cycle.material), cycle.targetTempC);
+             cycle.material==MaterialProfile::Manual ? "Manuale" : MaterialPresets::label(cycle.material),
+             cycle.targetTempC);
     hhmm(time, sizeof(time), static_cast<uint32_t>(cycle.durationMinutes)*60UL, false);
     if (heaterLocked) {
-      text(3, 49, 104, "Imposta limiti", u8g2_font_6x10_tf);
+      text(3, 50, 104, "Imposta limiti", u8g2_font_7x13_tf);
     } else {
-      text(3, 49, 104, sensor.valid ? "Pronto" : "Sensore in attesa", u8g2_font_6x10_tf);
+      text(3, 50, 104, sensor.valid ? "Pronto" : "Sensore in attesa", u8g2_font_7x13_tf);
     }
     if (stationIp && stationIp[0]) wifiIcon(112,41);
     text(3, 62, 86, profile, u8g2_font_7x13B_tf);
@@ -310,7 +311,7 @@ class Ui {
     char temp[16], time[12];
     snprintf(temp, sizeof(temp), "%d °C", settings.targetTempC);
     hhmm(time, sizeof(time), static_cast<uint32_t>(settings.durationMinutes)*60UL, false);
-    selectRow(27, "Materiale", MaterialPresets::label(settings.material),
+    selectRow(27, "Profilo", MaterialPresets::label(settings.material),
               selected == SetupField::Profile);
     selectRow(44, "Temp.", temp, selected == SetupField::Temperature);
     selectRow(61, "Durata", time, selected == SetupField::Duration);
@@ -351,7 +352,7 @@ class Ui {
     if (on) return "Riscalda";
     if (phase == 1) return "Avvio fan";
     if (waitReason == 2) return "Pausa NTC";
-    if (waitReason == 3) return "Attesa aria";
+    if (waitReason == 3) return "Pausa AIR";
     return "Calore off";
   }
 
@@ -361,19 +362,22 @@ class Ui {
                    uint8_t waitReason) {
     (void)fanDutyPercent;
     measures(sensor);
-    char target[20], time[12];
-    snprintf(target, sizeof(target), "Set %d°C", settings.targetTempC);
-    text(3, 46, 70, heatStatus(heaterLocked, heaterOn, pulsePhase, waitReason),u8g2_font_6x10_tf);
-    text(76, 46, 49, target, u8g2_font_6x10_tf, Align::Right);
-    text(3, 56, 61, MaterialPresets::label(settings.material), u8g2_font_7x13B_tf);
+    char profile[24], time[12];
+    const char *name = settings.material==MaterialProfile::Manual
+        ? "MAN" : MaterialPresets::label(settings.material);
+    snprintf(profile, sizeof(profile), "%s %d°C", name, settings.targetTempC);
     const uint32_t total = static_cast<uint32_t>(settings.durationMinutes)*60UL;
     const uint32_t elapsed = total > remainingSeconds ? total - remainingSeconds : 0;
-    const uint8_t filled = total ? static_cast<uint8_t>(59UL*elapsed/total) : 0;
-    display_.drawFrame(3, 59, 61, 4);
-    if (filled) display_.drawBox(4, 60, filled, 2);
+    const uint8_t filled = total ? static_cast<uint8_t>(120UL*elapsed/total) : 0;
+    // The full-width progress band also separates live measures from metadata.
+    display_.drawFrame(3, 39, 122, 4);
+    if (filled) display_.drawBox(4, 40, filled, 2);
+    text(3, 52, 65, profile, u8g2_font_7x13B_tf);
+    text(3, 62, 65, heatStatus(heaterLocked, heaterOn, pulsePhase, waitReason),
+         u8g2_font_7x13_tf);
     hhmm(time, sizeof(time), remainingSeconds, true);
-    clockIcon(68,54);
-    text(79, 62, 46, time, u8g2_font_logisoso16_tn, Align::Right, u8g2_font_9x15B_tf);
+    clockIcon(68,53);
+    text(79, 62, 46, time, u8g2_font_logisoso18_tn, Align::Right, u8g2_font_logisoso16_tn);
   }
 
   void drawSystem(const PersistentSettings &settings, const SensorSnapshot &sensor,
@@ -469,7 +473,7 @@ class Ui {
                  uint32_t coolingSecondsLeft, bool csvReady, bool csvSaveFailed) {
     display_.drawRBox(2, 1, 124, 15, 2);
     display_.setDrawColor(0);
-    text(3, 12, 122, "ALLARME / OFF", u8g2_font_helvB12_tf, Align::Center);
+    text(3, 12, 122, "ALLARME - RISC. OFF", u8g2_font_helvB10_tf, Align::Center);
     display_.setDrawColor(1);
     text(3, 29, 122, faultText(ntcFault, pulseFault), u8g2_font_7x13B_tf, Align::Center);
     char line[32];

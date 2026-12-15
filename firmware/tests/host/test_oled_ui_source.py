@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UI9 host source contract. No ESP32 or heater; actual font compile is CI."""
+"""UI9.1 host source contract. No ESP32 or heater; actual font compile is CI."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[3]
 ui = (root / "firmware/Ui.h").read_text()
@@ -8,9 +8,9 @@ for token in (
     'title("SLEWFORM"', 'title("Imposta ciclo")',
     'measures(sensor);', 'title("Impostazioni"',
     'title("Diagnostica")', 'title("Raffreddamento")',
-    '"Ciclo terminato"', '"ALLARME / OFF"',
+    '"Ciclo terminato"', '"ALLARME - RISC. OFF"',
     'u8g2_font_logisoso22_tn', 'display_.getUTF8Width(value)',
-    '59UL*elapsed/total', 'remainingSeconds, true',
+    '120UL*elapsed/total', 'remainingSeconds, true',
     'settings.thermal.ntcRearmC', 'settings.thermal.ntcPauseC',
     'settings.thermal.ntcFaultC', 'settings.thermal.airFaultC',
     'HeaterProductAir::Fault::HeaterTooHot', 'HeaterProductAir::Fault::AirTooHot',
@@ -32,5 +32,5 @@ assert 'else if (next != AppState::Drying)\n    safety.stop();' in app
 assert 'buzzer.playStartup(millis());' in app
 assert 'buzzer.playComplete(nowMs);' in app
 assert 'buzzer.playCommissionFaultOnce(nowMs);' in app
-print("PASS UI9 presentation contract: actual values, live fault mapping, cooldown, no obsolete prompts; no physical test")
+print("PASS UI9.1 presentation contract: actual values, live fault mapping, cooldown, no obsolete prompts; no physical test")
 
