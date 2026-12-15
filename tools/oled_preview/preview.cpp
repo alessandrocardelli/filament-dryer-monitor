@@ -26,7 +26,7 @@ class PreviewDisplay : public U8G2 {
     assert(getBufferTileWidth()==16 && getBufferTileHeight()==8);
   }
   std::vector<std::string> issues;
-  std::array<uint8_t,W*H> textPixels{};
+  std::array<uint8_t,W*H> textPixels{}, outlinePixels{};
   std::string pending;
   static bool pixel(const uint8_t *buf,int x,int y) {
     return (buf[(y/8)*W+x]>>(y%8))&1;
@@ -35,7 +35,7 @@ class PreviewDisplay : public U8G2 {
     if(!pending.empty())issues.push_back("text omitted by layout: "+pending);
     pending.clear();
   }
-  void resetAudit() { issues.clear();textPixels.fill(0);pending.clear(); }
+  void resetAudit() { issues.clear();textPixels.fill(0);outlinePixels.fill(0);pending.clear(); }
   u8g2_uint_t getUTF8Width(const char *s) {
     if(!pending.empty() && pending!=s)finishPending();
     pending=s;
@@ -52,28 +52,65 @@ class PreviewDisplay : public U8G2 {
     clearBuffer();setDrawColor(1);
     constexpr int ox=2,oy=32;
     U8G2::drawUTF8(ox,oy,s);
-    bool outside=false,overlap=false,ink=false;
+    bool outside=false,overlap=false,outlineOverlap=false,ink=false;
     for(int py=0;py<H;++py)for(int px=0;px<W;++px) {
       if(!pixel(getBufferPtr(),px,py))continue;
       ink=true;
       const int xx=int(x)+px-ox, yy=int(y)+py-oy;
       if(xx<0||xx>=W||yy<0||yy>=H){outside=true;continue;}
       if(textPixels[yy*W+xx])overlap=true;
+      if(outlinePixels[yy*W+xx])outlineOverlap=true;
       textPixels[yy*W+xx]=1;
     }
     if(!ink && *s)issues.push_back(std::string("no glyph pixels: ")+s);
     if(outside)issues.push_back(std::string("text clipped: ")+s);
     if(overlap)issues.push_back(std::string("text ink overlap: ")+s);
+    if(outlineOverlap)issues.push_back(std::string("text intersects outline: ")+s);
     if(U8G2::getUTF8Width(s)>W-ox)issues.push_back(std::string("probe may clip: ")+s);
     std::memcpy(getBufferPtr(),saved.data(),N);setDrawColor(color);
     return U8G2::drawUTF8(x,y,s);
   }
+  // Instrument actual outline primitives as well; filled selection backgrounds
+  // are intentionally excluded (inverted text is supposed to overlap them).
+  template<class Draw> void outline(const char *kind,Draw draw) {
+    std::array<uint8_t,N> saved{};
+    std::memcpy(saved.data(),getBufferPtr(),N);
+    const auto color=getDrawColor();
+    clearBuffer();setDrawColor(1);draw();
+    bool overlap=false;
+    for(int y=0;y<H;++y)for(int x=0;x<W;++x)if(pixel(getBufferPtr(),x,y)) {
+      if(textPixels[y*W+x])overlap=true;
+      outlinePixels[y*W+x]=1;
+    }
+    if(overlap)issues.push_back(std::string("outline intersects text: ")+kind);
+    std::memcpy(getBufferPtr(),saved.data(),N);setDrawColor(color);
+    draw();
+  }
+  void drawHLine(u8g2_uint_t x,u8g2_uint_t y,u8g2_uint_t w) {
+    outline("horizontal line",[&]{U8G2::drawHLine(x,y,w);});
+  }
+  void drawVLine(u8g2_uint_t x,u8g2_uint_t y,u8g2_uint_t h) {
+    outline("vertical line",[&]{U8G2::drawVLine(x,y,h);});
+  }
+  void drawLine(u8g2_uint_t x,u8g2_uint_t y,u8g2_uint_t x2,u8g2_uint_t y2) {
+    outline("line",[&]{U8G2::drawLine(x,y,x2,y2);});
+  }
+  void drawRFrame(u8g2_uint_t x,u8g2_uint_t y,u8g2_uint_t w,u8g2_uint_t h,u8g2_uint_t r) {
+    outline("rounded frame",[&]{U8G2::drawRFrame(x,y,w,h,r);});
+  }
+  void drawCircle(u8g2_uint_t x,u8g2_uint_t y,u8g2_uint_t r,uint8_t opt=U8G2_DRAW_ALL) {
+    outline("circle",[&]{U8G2::drawCircle(x,y,r,opt);});
+  }
 };
 // Substitution of the display reference type enables observation above.
 // Ui.h's layout, glyph selection, drawing code and assets are unchanged.
+#ifdef OLED_PREVIEW_AUDIT
 #define U8G2 PreviewDisplay
+#endif
 #include "../../firmware/Ui.h"
+#ifdef OLED_PREVIEW_AUDIT
 #undef U8G2
+#endif
 
 struct Fixture {
   AppState state=AppState::Standby;

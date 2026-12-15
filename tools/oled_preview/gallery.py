@@ -45,7 +45,7 @@ for k,v in frames.items():
 report = html.escape((out/"layout-report.txt").read_text())
 (out/"index.html").write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><title>SLEWFORM OLED framebuffer preview</title>
 <style>body{background:#eee;color:#222;font:15px system-ui;margin:24px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}figure{margin:0;padding:12px;background:white;border-radius:8px}img{width:100%;height:auto;max-width:512px;display:block;image-rendering:pixelated;background:black}figcaption{font-weight:bold;margin:0 0 8px}small{display:block;margin-top:8px}pre{white-space:pre-wrap}</style>
-<h1>SLEWFORM OLED — actual U8g2 framebuffer</h1><p>Synthetic fixtures, no hardware. Images are 128×64 native pixels, enlarged without interpolation. Layout audit is advisory; inspect readability visually.</p><main>"""+''.join(parts)+"</main><h2>Layout audit</h2><pre>"+report+"</pre></html>")
+<h1>SLEWFORM OLED — actual U8g2 framebuffer</h1><p>Synthetic fixtures, no hardware. Images are 128×64 native pixels, enlarged without interpolation. Audited pixels are verified byte-identical to the uninstrumented U8g2 renderer. Layout audit is advisory; inspect readability visually.</p><main>"""+''.join(parts)+"</main><h2>Layout audit</h2><pre>"+report+"</pre></html>")
 # Compact log evidence for direct inspection even without artifact download.
 for name in ("standby","setup-profile","drying","drying-rh-max","diagnostics","settings-unset","cooling-complete","complete","fault-6"):
     print("OLED_PNG",name,base64.b64encode(frames[name]["png"]).decode())
