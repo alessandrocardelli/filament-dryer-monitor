@@ -1,0 +1,78 @@
+Source: 1e8d3890192002680cbe14e8b627ae860745b9d6
+Firmware renderer: unchanged HOT-261215-UI8.1
+U8g2: 2.36.19, upstream commit 46b7f48bcb7bde787d214352873fba9baeccfb71
+CI: https://github.com/alessandrocardelli/filament-dryer-monitor/actions/runs/49519706342
+Job: 152455645693
+Execution completed 2026-12-15 10:33:30 UTC (11:33:30 Europe/Rome)
+Artifact ID 16867598595, 111503 bytes; archive sha256 6e0ef56984056ff1a4fe6ee699709b02217666f6fc26e6844dd49f44f618f948; expires 2027-01-14 10:33:27 UTC.
+Extracted unedited frame result lines and representative PNGs from job log. All inputs are synthetic display fixtures, no physical instrument/GPIO. No actual device readings.
+
+FRAME boot-00 pixels=350 issues=0
+FRAME boot-01 pixels=356 issues=0
+FRAME boot-02 pixels=384 issues=0
+FRAME boot-03 pixels=414 issues=0
+FRAME boot-04 pixels=458 issues=0
+FRAME boot-05 pixels=506 issues=0
+FRAME boot-06 pixels=564 issues=0
+FRAME boot-07 pixels=614 issues=0
+FRAME boot-08 pixels=642 issues=0
+FRAME boot-09 pixels=648 issues=0
+FRAME boot-10 pixels=652 issues=0
+FRAME boot-11 pixels=654 issues=0
+FRAME boot-wordmark pixels=882 issues=0
+FRAME standby pixels=1354 issues=2
+  text intersects outline: ARIA °C
+  text intersects outline: RH %
+FRAME firmware-id pixels=1134 issues=0
+FRAME standby-offline pixels=1333 issues=2
+  text intersects outline: ARIA °C
+  text intersects outline: RH %
+FRAME standby-locked pixels=1345 issues=2
+  text intersects outline: ARIA °C
+  text intersects outline: RH %
+FRAME standby-invalid pixels=1188 issues=2
+  text intersects outline: ARIA °C
+  text intersects outline: RH %
+FRAME standby-edge pixels=1377 issues=2
+  text intersects outline: ARIA °C
+  text intersects outline: RH %
+FRAME wifi-setup pixels=1662 issues=0
+FRAME setup-profile pixels=2547 issues=0
+FRAME setup-temp pixels=2453 issues=0
+FRAME setup-duration-max pixels=2739 issues=0
+FRAME settings-1 pixels=1629 issues=0
+FRAME settings-2 pixels=1558 issues=0
+FRAME settings-3 pixels=1574 issues=0
+FRAME settings-4 pixels=1601 issues=0
+FRAME settings-5 pixels=1690 issues=0
+FRAME settings-6 pixels=1714 issues=0
+FRAME settings-unset pixels=1838 issues=0
+FRAME drying pixels=2104 issues=0
+FRAME drying-air-wait pixels=2168 issues=0
+FRAME drying-ntc-wait pixels=2157 issues=0
+FRAME drying-manual-end pixels=2387 issues=0
+FRAME drying-rh-max pixels=2434 issues=0
+FRAME drying-invalid pixels=2232 issues=0
+FRAME diagnostics pixels=2016 issues=0
+FRAME cooling-complete pixels=1630 issues=0
+FRAME cooling-stop pixels=1648 issues=0
+FRAME complete pixels=1098 issues=0
+FRAME complete-saving pixels=1169 issues=0
+FRAME complete-error pixels=1045 issues=0
+FRAME fault-1 pixels=2656 issues=0
+FRAME fault-2 pixels=2610 issues=0
+FRAME fault-3 pixels=2756 issues=0
+FRAME fault-4 pixels=2666 issues=0
+FRAME fault-5 pixels=2812 issues=0
+FRAME fault-6 pixels=2650 issues=0
+FRAME fault-7 pixels=2690 issues=0
+FRAME fault-8 pixels=2718 issues=0
+FRAME fault-ntc-open pixels=2719 issues=0
+FRAME fault-ntc-short pixels=2686 issues=0
+FRAME fault-cooled pixels=2678 issues=0
+Rendered 53 actual framebuffers
+PASS: 53 audited frames byte-identical to uninstrumented Ui.h + U8g2
+PASS: verified 53 native framebuffer / PGM / PNG conversions and distinct states
+SHA256 digest of uploaded artifact zip is 6e0ef56984056ff1a4fe6ee699709b02217666f6fc26e6844dd49f44f618f948
+Artifact oled-preview-1e8d3890192002680cbe14e8b627ae860745b9d6.zip successfully finalized. Artifact ID 16867598595
+Artifact oled-preview-1e8d3890192002680cbe14e8b627ae860745b9d6 has been successfully uploaded! Final size is 111503 bytes. Artifact ID is 16867598595
