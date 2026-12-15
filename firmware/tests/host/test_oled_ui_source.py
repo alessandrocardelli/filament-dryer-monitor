@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""UI9.2 host source contract. No ESP32 or heater; actual font compile is CI."""
+"""UI10 host source contract. No ESP32 or heater; actual font compile is CI."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[3]
 ui = (root / "firmware/Ui.h").read_text()
 app = (root / "firmware/firmware.ino").read_text()
 for token in (
-    'title("SLEWFORM"', 'title("Imposta ciclo")',
-    'measures(sensor);', 'title("Impostazioni"',
-    'title("Diagnostica")', 'title("Raffreddamento")',
+    'title("SLEWFORM"', '"Materiale"', '"Temperatura"', '"Durata"',
+    'measures(sensor, 35, true);', 'measures(sensor, 13);',
+    '"Tempo residuo"', '"Raffreddamento"',
     '"Ciclo terminato"', '"ALLARME - RISC. OFF"',
-    'u8g2_font_logisoso22_tn', 'display_.getUTF8Width(value)',
-    '120UL*elapsed/total', 'remainingSeconds, true',
+    'u8g2_font_helvB18_tf', 'display_.getUTF8Width(value)',
+    'remainingSeconds, true',
     'settings.thermal.ntcRearmC', 'settings.thermal.ntcPauseC',
     'settings.thermal.ntcFaultC', 'settings.thermal.airFaultC',
     'HeaterProductAir::Fault::HeaterTooHot', 'HeaterProductAir::Fault::AirTooHot',
@@ -32,7 +32,10 @@ assert 'else if (next != AppState::Drying)\n    safety.stop();' in app
 assert 'buzzer.playStartup(millis());' in app
 assert 'buzzer.playComplete(nowMs);' in app
 assert 'buzzer.playCommissionFaultOnce(nowMs);' in app
-print("PASS UI9.2 presentation contract: actual values, live fault mapping, cooldown, no obsolete prompts; no physical test")
+print("PASS UI10 presentation contract: actual values, live fault mapping, cooldown, no obsolete prompts; no physical test")
 
 
-assert 'text(70, 62, 55, time, u8g2_font_logisoso16_tn' in ui
+assert 'text(8, 57, 112, time, u8g2_font_helvB24_tf' in ui
+assert 'settings.cycle.targetTempC, settings.thermal.airFaultC' in ui
+assert 'text(8, 13, 50, "Aria °C"' in ui
+assert 'text(70, 13, 50, "Umid. %"' in ui

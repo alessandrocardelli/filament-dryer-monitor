@@ -192,7 +192,7 @@ int main(int argc,char **argv) {
   // Verify every possible display value, not just 12:00 and typical samples.
   {
     auto &native=static_cast<U8G2&>(display);
-    native.setFont(u8g2_font_logisoso16_tn);
+    native.setFont(u8g2_font_helvB24_tf);
     unsigned maxWidth=0;
     std::string widest;
     for(unsigned m=0;m<=720;++m){
@@ -200,10 +200,10 @@ int main(int argc,char **argv) {
       std::snprintf(value,sizeof(value),"%02u:%02u",m/60,m%60);
       unsigned w=native.getUTF8Width(value);
       if(w>maxWidth){maxWidth=w;widest=value;}
-      assert(w>0 && w<=55);
+      assert(w>0 && w<=112);
     }
-    std::cout<<"PASS: 721 timer values fit 55px; maximum "<<maxWidth<<"px at "<<widest<<"\n";
-    report<<"PASS: 721 timer values fit 55px; maximum "<<maxWidth<<"px at "<<widest<<"\n";
+    std::cout<<"PASS: 721 timer values fit 112px; maximum "<<maxWidth<<"px at "<<widest<<"\n";
+    report<<"PASS: 721 timer values fit 112px; maximum "<<maxWidth<<"px at "<<widest<<"\n";
   }
   Fixture f;capture("standby",f);
   f.boot=AppConfig::kBootSplashMs;capture("firmware-id",f);
