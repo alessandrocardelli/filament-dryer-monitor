@@ -91,3 +91,11 @@ assert.equal(points[1].value,null);assert.equal(points[2].time,3);
 assert.ok(Number.isFinite(points[2].value));
 assert.equal(element('ah').textContent,'--');assert.equal(element('dew').textContent,'--');
 assert.match(header,/id="trendMetric"/);
+
+// Keep the diagnostic select visually consistent with the main form.
+const livePage=fs.readFileSync('firmware/LiveTelemetryServer.cpp','utf8');
+const fieldCss=livePage.match(/\.field\{[\s\S]*?(?=\.field-row\{)/)[0].trim();
+assert.ok(header.includes(fieldCss),'Diagnostic form must share main dashboard field styles');
+assert.match(header,/<label class="field trend-field" for="trendMetric">Grandezza\s*<select id="trendMetric" onchange="renderHistory\(\)">/);
+assert.match(header,/\.trend-field\{max-width:340px\}/);
+assert.match(header,/<option value="dew">Punto di rugiada \(°C\)<\/option><\/select><\/label>/);

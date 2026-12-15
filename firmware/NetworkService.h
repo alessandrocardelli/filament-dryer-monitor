@@ -452,6 +452,13 @@ letter-spacing:-.045em;font-variant-numeric:tabular-nums;position:relative;overf
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
 border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:16px}
 .panel-head h2{font-size:17px;letter-spacing:-.025em;margin:0}
+.field{display:block;color:#4d6376;font-size:12px;font-weight:650;margin-bottom:13px}
+.field select,.field input{display:block;width:100%;border:1px solid #d4dee6;
+border-radius:10px;padding:11px 12px;background:#fbfcfd;color:var(--ink);font:inherit;
+font-size:15px;margin-top:6px;min-height:44px}
+.field input:focus,.field select:focus{outline:2px solid #68afb0;outline-offset:1px;
+border-color:var(--teal)}
+.trend-field{max-width:340px}
 .tag{border-radius:20px;background:#e1f4f1;color:#066a6f;font-weight:700;
 font-size:11px;padding:6px 10px;white-space:nowrap}
 .description{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0}
@@ -508,9 +515,10 @@ summary{font-size:13px;font-weight:700;color:#096d73;cursor:pointer}
 <div class="section-title"><h2>Storico e grafico</h2><small>Registro RAM e CSV</small></div>
 <section class="card panel">
 <div class="panel-head"><h2>Andamento del ciclo</h2><span class="tag">SHT45</span></div>
-<label for="trendMetric">Grandezza: </label><select id="trendMetric" onchange="renderHistory()">
+<label class="field trend-field" for="trendMetric">Grandezza
+<select id="trendMetric" onchange="renderHistory()">
 <option value="air">Temperatura aria (°C)</option><option value="rh">Umidità relativa (%)</option>
-<option value="ah">Umidità assoluta (g/m³)</option><option value="dew">Punto di rugiada (°C)</option></select>
+<option value="ah">Umidità assoluta (g/m³)</option><option value="dew">Punto di rugiada (°C)</option></select></label>
 <p class="description">Andamento dei campioni registrati. Il grafico si aggiorna quando il
 servizio HTTP principale è disponibile; durante il riscaldamento lo storico può restare sospeso.</p>
 <div class="chartwrap"><canvas id="trend" width="850" height="220" role="img"
