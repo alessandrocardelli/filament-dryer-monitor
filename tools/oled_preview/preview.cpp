@@ -237,6 +237,8 @@ int main(int argc,char **argv) {
   f.sensor.humidityRh=100;capture("drying-rh-max",f);
   f.sensor.valid=false;capture("drying-invalid",f);
   f.sensor.valid=true;f.sensor.humidityRh=24.6f;f.technical=true;capture("diagnostics",f);
+  f.heat=true;f.wait=0;capture("diagnostics-heating",f);
+  f.heat=false;f.wait=3;capture("diagnostics-air-wait",f);
   f=Fixture{};f.state=AppState::Complete;f.cooling=89;f.fan=100;capture("cooling-complete",f);
   f.state=AppState::Standby;capture("cooling-stop",f);
   f.state=AppState::Complete;f.cooling=0;f.fan=0;f.csv=true;capture("complete",f);
