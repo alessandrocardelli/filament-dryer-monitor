@@ -4,6 +4,8 @@ State updated 2026-12-15: six-hour AIR50 CSV received, first target89min33s, 26 
 
 ## Current firmware and evidence
 
+**UI8.1 typography revision:** Operator feedback 15 Dec: UI8 fonts difficult to read on real OLED; precise installed revision and photos not supplied. UI8.1 replaces miniature/proportional text with fixed-pitch bold X11 6x13B labels and 9x18B numbers, shortens labels and redistributes rows. No changes to application loop, control, navigation, buzzer or data; display only. Visual readability remains to be confirmed on hardware.
+
 **UI8 candidate (15 Dec, not flashed):** approved OLED redesign: large separated AIR/RH readings, selected cycle summary, rounded menu selection, drying progress from actual remaining time, current NTC/AIR thresholds on diagnostics, cooldown and completed/STOP distinction, alarm using active fault enumeration. No stale 90/85 or heater-contact Sanwa display. Disable obsolete measurement beeps but preserve periodic/post-OFF sampling. Keep original boot artwork/chime, button meanings, all thermal settings/control, fan duty and cooldown duration; ignore menu/acknowledge actions during existing cooldown to prevent the existing SETUP/SETTINGS entry from stopping the fan. Wake OLED for fault/cooldown and show final CSV status rather than checkpoint. Code8 remains ambiguous between fan command loss and watchdog; show both, no fictitious RPM. CI pending.
 
 **UI7 STANDBY verification (15 Dec):** source `49a5aff9a743bfa0c5833a1a28a1b1339a05241a`, [CI #49507360201 PASS](https://github.com/alessandrocardelli/filament-dryer-monitor/actions/runs/49507360201), job 152412866030; compiled application SHA256 `db7c687069d1911ceb439b36b453c98cd9d9f24c728d36c1919f1ea931432ee7`. Operator reports upload and accepts both STANDBY dashboards. Screenshots (conversation attachments `image(4).webp`, `image(5).webp`, not copied into Git) show AIR18.4°C, RH32.8%, AH5.2g/m³, dew1.8°C, NTC18.6°C (134.36/134.74kΩ), heater OFF, fan0%, idle; main form MANUALE/50°C/360min, STOP disabled. Derived values consistent with unrounded source data within display rounding; exact source snapshot and build label not visible, no new heated test. Diagnostic selector shows dew point selected; actual plotted history not shown. Operator requests matching select styling. UI7.1 changes diagnostic select markup/CSS only, plus build identity/tests/docs; no control or data-processing changes.
@@ -73,7 +75,7 @@ On 1 November the operator reported persistence and START/STOP functioning with 
 - AIR rose only49.61→49.82°C between50–60min: near-plateau in those conditions, not a global ceiling. Ambient ~16°C is the operator's retrospective estimate, not an independent trace; initial AIR17.13°C was inside the box. A guaranteed ambient25°C prediction is unsupported.
 - Exact board image and CSV metadata remain uncertain; flash use is95%. Do not reconstruct missing observations retroactively.
 
-**Next action:** validate UI8 OLED refresh in CI and inspect STANDBY, SETUP and SETTINGS on next convenient Arduino IDE upload; no new heating test. Verify DRYING, cooldown and COMPLETE presentation during the next ordinary cycle, with existing protections unchanged. Fault screen source mapping/host mocks are not a physical fault test.
+**Next action:** verify UI8.1 build and readability of STANDBY, SETUP and SETTINGS on the physical OLED without starting a cycle. Remaining screens during next ordinary cycle; no dedicated heated repeat.
 
 ## Current experimental UI6 — verified source and limited physical J7 confirmation; 26 November
 

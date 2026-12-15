@@ -205,16 +205,12 @@ class Ui {
   // font; the fallback prevents long values from clipping at either edge.
   enum class Align : uint8_t { Left, Center, Right };
   void text(int x, int y, int width, const char *value,
-            const uint8_t *font = u8g2_font_6x10_tf,
+            const uint8_t *font = u8g2_font_6x13B_tf,
             Align align = Align::Left) {
     display_.setFont(font);
     int w = display_.getUTF8Width(value);
-    if (w > width) {
-      display_.setFont(u8g2_font_6x10_tf);
-      w = display_.getUTF8Width(value);
-    }
-    if (w > width) {
-      display_.setFont(u8g2_font_5x8_tf);
+    if (w > width && font != u8g2_font_6x13B_tf) {
+      display_.setFont(u8g2_font_6x13B_tf);
       w = display_.getUTF8Width(value);
     }
     if (w > width) return; // never wrap or draw over the neighboring field
@@ -224,8 +220,8 @@ class Ui {
   }
 
   void header(const char *title, const char *right = "") {
-    text(3, 10, right[0] ? 82 : 122, title, u8g2_font_6x10_tf);
-    if (right[0]) text(86, 10, 39, right, u8g2_font_5x8_tf, Align::Right);
+    text(3, 11, right[0] ? 77 : 122, title, u8g2_font_6x13B_tf);
+    if (right[0]) text(81, 11, 44, right, u8g2_font_6x13B_tf, Align::Right);
     display_.drawHLine(3, 13, 122);
   }
 
@@ -251,25 +247,25 @@ class Ui {
       snprintf(air, sizeof(air), "%.1f", sensor.temperatureC);
     if (sensor.valid && std::isfinite(sensor.humidityRh))
       snprintf(rh, sizeof(rh), "%.1f", sensor.humidityRh);
-    text(4, labelY, 57, "TEMP. °C", u8g2_font_5x8_tf);
-    text(68, labelY, 57, "UMID. %", u8g2_font_5x8_tf);
-    text(3, numberY, 59, air, u8g2_font_helvB18_tf);
-    text(67, numberY, 58, rh, u8g2_font_helvB18_tf);
+    text(4, labelY, 57, "ARIA °C", u8g2_font_6x13B_tf);
+    text(68, labelY, 57, "RH %", u8g2_font_6x13B_tf);
+    text(3, numberY, 59, air, u8g2_font_9x18B_tf);
+    text(67, numberY, 58, rh, u8g2_font_9x18B_tf);
     display_.drawVLine(64, labelY - 5, numberY - labelY + 6);
   }
 
   void drawFirmwareSplash() {
     header("SLEWFORM", "FW");
-    text(2, 33, 124, FirmwareBuild::kId, u8g2_font_6x10_tf, Align::Center);
-    text(2, 50, 124, FirmwareBuild::kMode, u8g2_font_6x10_tf, Align::Center);
+    text(2, 33, 124, FirmwareBuild::kId, u8g2_font_6x13B_tf, Align::Center);
+    text(2, 50, 124, FirmwareBuild::kMode, u8g2_font_6x13B_tf, Align::Center);
   }
 
   void drawWifiSetup(const char *ssid, const char *password) {
     header("CONFIG. WIFI");
-    text(3, 26, 122, ssid);
-    text(3, 40, 122, "PASSWORD");
+    text(3, 27, 122, ssid);
+    text(3, 39, 122, "PASSWORD");
     text(3, 51, 122, password);
-    text(3, 63, 122, "http://192.168.4.1", u8g2_font_5x8_tf);
+    text(3, 63, 122, "192.168.4.1");
   }
 
   void drawStandby(const SensorSnapshot &sensor, const CycleSettings &cycle,
@@ -283,10 +279,10 @@ class Ui {
              MaterialPresets::label(cycle.material), cycle.targetTempC);
     hhmm(time, sizeof(time), static_cast<uint32_t>(cycle.durationMinutes)*60UL, false);
     if (heaterLocked) {
-      text(3, 58, 122, "IMPOSTA LIMITI NTC/AIR", u8g2_font_5x8_tf);
+      text(3, 59, 122, "IMPOSTA LIMITI");
     } else {
       text(3, 59, 88, profile);
-      text(91, 59, 34, time, u8g2_font_6x10_tf, Align::Right);
+      text(91, 59, 34, time, u8g2_font_6x13B_tf, Align::Right);
     }
   }
 
@@ -295,8 +291,8 @@ class Ui {
       display_.drawRBox(2, y, 124, 14, 2);
       display_.setDrawColor(0);
     }
-    text(6, y+10, 67, label, u8g2_font_6x10_tf);
-    text(74, y+10, 48, value, u8g2_font_6x10_tf, Align::Right);
+    text(6, y+11, 67, label, u8g2_font_6x13B_tf);
+    text(74, y+11, 48, value, u8g2_font_6x13B_tf, Align::Right);
     display_.setDrawColor(1);
   }
 
@@ -334,11 +330,10 @@ class Ui {
       if (c) snprintf(value,sizeof(value),"%d °C",c);
       else snprintf(value,sizeof(value),"NON IMPOSTATO");
     }
-    text(3, 25, 122, label, u8g2_font_6x10_tf);
-    display_.drawRFrame(3, 29, 122, 18, 2);
-    text(6, 43, 116, value, u8g2_font_helvB12_tf, Align::Center);
-    text(3, 54, 122, "M:AVANTI  +/-:CAMBIA", u8g2_font_5x8_tf);
-    text(3, 63, 122, "M LUNGO:SALVA/ESCI", u8g2_font_5x8_tf);
+    text(3, 25, 122, label, u8g2_font_6x13B_tf);
+    display_.drawRFrame(3, 28, 122, 22, 2);
+    text(6, 45, 116, value, u8g2_font_9x18B_tf, Align::Center);
+    text(3, 62, 122, "M LUNGO: SALVA", u8g2_font_6x13B_tf, Align::Center);
   }
 
   static const char *heatStatus(bool locked, bool on, uint8_t phase,
@@ -357,20 +352,30 @@ class Ui {
                    uint8_t waitReason) {
     (void)fanDutyPercent;
     header("ESSICCAZIONE", MaterialPresets::label(settings.material));
-    measures(sensor, 21, 39);
+    // Inline units give the numbers more vertical clearance on this page.
+    char air[18] = "--.-", rh[18] = "--.-";
+    if (sensor.valid && std::isfinite(sensor.temperatureC))
+      snprintf(air, sizeof(air), "%.1f", sensor.temperatureC);
+    if (sensor.valid && std::isfinite(sensor.humidityRh))
+      snprintf(rh, sizeof(rh), "%.1f", sensor.humidityRh);
+    text(3, 35, 45, air, u8g2_font_9x18B_tf);
+    text(48, 35, 14, "°C");
+    text(67, 35, 49, rh, u8g2_font_9x18B_tf);
+    text(118, 35, 7, "%");
+    display_.drawVLine(64, 18, 19);
     char target[20], time[12];
     snprintf(target, sizeof(target), "SET %d°C", settings.targetTempC);
-    text(3, 47, 60, target, u8g2_font_5x8_tf);
-    text(65, 47, 60, heatStatus(heaterLocked, heaterOn, pulsePhase, waitReason),
-         u8g2_font_5x8_tf, Align::Right);
-    display_.drawRFrame(3, 49, 122, 5, 1);
+    text(3, 46, 60, target);
+    text(65, 46, 60, heatStatus(heaterLocked, heaterOn, pulsePhase, waitReason),
+         u8g2_font_6x13B_tf, Align::Right);
+    display_.drawRFrame(3, 49, 122, 4, 1);
     const uint32_t total = static_cast<uint32_t>(settings.durationMinutes)*60UL;
     const uint32_t elapsed = total > remainingSeconds ? total - remainingSeconds : 0;
     const uint8_t filled = total ? static_cast<uint8_t>(118UL*elapsed/total) : 0;
-    if (filled) display_.drawBox(5, 50, filled, 3);
+    if (filled) display_.drawBox(5, 50, filled, 2);
     hhmm(time, sizeof(time), remainingSeconds, true);
-    text(3, 63, 77, "RIMANENTE", u8g2_font_5x8_tf);
-    text(82, 63, 43, time, u8g2_font_helvB10_tf, Align::Right);
+    text(3, 63, 77, "RIMANENTE", u8g2_font_6x13B_tf);
+    text(82, 63, 43, time, u8g2_font_6x13B_tf, Align::Right);
   }
 
   void drawSystem(const PersistentSettings &settings, const SensorSnapshot &sensor,
@@ -383,21 +388,17 @@ class Ui {
       snprintf(line, sizeof(line), "NTC %.1f°C %.1fk", ntc.temperatureC,
                ntc.resistanceOhms/1000.0f);
     else snprintf(line, sizeof(line), "NTC NON VALIDA");
-    text(3, 24, 122, line);
-    if (sensor.valid)
-      snprintf(line, sizeof(line), "AIR %.1f°C RH %.0f%%", sensor.temperatureC,
-               sensor.humidityRh);
-    else snprintf(line, sizeof(line), "SHT45 NON VALIDO");
-    text(3, 34, 122, line);
+    text(3, 25, 122, line);
     snprintf(line, sizeof(line), "NTC %d/%d/%d°C", settings.thermal.ntcRearmC,
              settings.thermal.ntcPauseC, settings.thermal.ntcFaultC);
-    text(3, 44, 122, line);
+    text(3, 37, 122, line);
     snprintf(line, sizeof(line), "AIR MAX %d°C", settings.thermal.airFaultC);
-    text(3, 53, 122, line);
+    text(3, 49, 122, line);
     snprintf(line, sizeof(line), "FAN %u%%", fanDutyPercent);
-    text(3, 63, 55, line, u8g2_font_5x8_tf);
-    text(58, 63, 67, heatStatus(heaterLocked,heaterOn,pulsePhase,waitReason),
-         u8g2_font_5x8_tf, Align::Right);
+    text(3, 62, 55, line);
+    text(58, 62, 67, heatStatus(heaterLocked,heaterOn,pulsePhase,waitReason),
+         u8g2_font_6x13B_tf, Align::Right);
+    (void)sensor; // AIR and RH already visible on the main drying page
   }
 
   void drawCooling(const SensorSnapshot &sensor, uint32_t seconds,
@@ -407,28 +408,27 @@ class Ui {
     snprintf(line, sizeof(line), "%02lu:%02lu",
              static_cast<unsigned long>(seconds/60UL),
              static_cast<unsigned long>(seconds%60UL));
-    text(3, 36, 122, line, u8g2_font_helvB18_tf, Align::Center);
+    text(3, 36, 122, line, u8g2_font_9x18B_tf, Align::Center);
     if (sensor.valid && std::isfinite(sensor.temperatureC))
       snprintf(line, sizeof(line), "AIR %.1f°C  FAN %u%%", sensor.temperatureC, fanDutyPercent);
     else snprintf(line, sizeof(line), "FAN %u%%", fanDutyPercent);
-    text(3, 48, 122, line, u8g2_font_6x10_tf, Align::Center);
+    text(3, 48, 122, line, u8g2_font_6x13B_tf, Align::Center);
     text(3, 61, 122, completed ? "CICLO TERMINATO" : "CICLO INTERROTTO",
-         u8g2_font_5x8_tf, Align::Center);
+         u8g2_font_6x13B_tf, Align::Center);
   }
 
   void drawComplete(const SensorSnapshot &sensor, bool csvReady, bool csvSaveFailed) {
     display_.drawCircle(64, 10, 8);
     display_.drawLine(60, 10, 63, 13);
     display_.drawLine(63, 13, 69, 6);
-    text(3, 31, 122, "CICLO TERMINATO", u8g2_font_helvB10_tf, Align::Center);
+    text(3, 31, 122, "CICLO TERMINATO", u8g2_font_6x13B_tf, Align::Center);
     char line[32] = "--.- °C   --.- %";
     if (sensor.valid)
       snprintf(line,sizeof(line),"%.1f °C   %.1f %%",sensor.temperatureC,sensor.humidityRh);
-    text(3, 43, 122, line, u8g2_font_6x10_tf, Align::Center);
-    text(3, 53, 122, csvSaveFailed ? "ERRORE CSV" :
-         (csvReady ? "CSV SALVATO" : "SALVATAGGIO CSV"),
-         u8g2_font_5x8_tf, Align::Center);
-    text(3, 63, 122, "ON/OFF per uscire", u8g2_font_5x8_tf, Align::Center);
+    text(3, 43, 122, line, u8g2_font_6x13B_tf, Align::Center);
+    text(3, 61, 122, csvSaveFailed ? "ERRORE CSV" :
+         (csvReady ? "CSV OK - ON/OFF" : "SALVATAGGIO CSV"),
+         u8g2_font_6x13B_tf, Align::Center);
   }
 
   static const char *faultText(NtcFault ntcFault, uint8_t code) {
@@ -442,8 +442,8 @@ class Ui {
         case HeaterProductAir::Fault::NtcStale: return "NTC NON AGGIORNATA";
         case HeaterProductAir::Fault::AirInvalid: return "SHT45 NON VALIDO";
         case HeaterProductAir::Fault::AirStale: return "SHT45 NON AGGIORNATO";
-        case HeaterProductAir::Fault::HeaterTooHot: return "NTC SOVRATEMPERATURA";
-        case HeaterProductAir::Fault::AirTooHot: return "ARIA SOVRATEMPERATURA";
+        case HeaterProductAir::Fault::HeaterTooHot: return "NTC TROPPO CALDA";
+        case HeaterProductAir::Fault::AirTooHot: return "ARIA TROPPO CALDA";
         // Current SafetyController also maps the watchdog to code 8.
         case HeaterProductAir::Fault::FanLost: return "VENTOLA / WATCHDOG";
         case HeaterProductAir::Fault::None: break;
@@ -454,8 +454,8 @@ class Ui {
         case HeaterCommissioning::Fault::NtcStale: return "NTC NON AGGIORNATA";
         case HeaterCommissioning::Fault::AirInvalid: return "SHT45 NON VALIDO";
         case HeaterCommissioning::Fault::AirStale: return "SHT45 NON AGGIORNATO";
-        case HeaterCommissioning::Fault::AirLimit: return "ARIA SOVRATEMPERATURA";
-        case HeaterCommissioning::Fault::NtcResistanceLimit: return "LIMITE RESISTENZA NTC";
+        case HeaterCommissioning::Fault::AirLimit: return "ARIA TROPPO CALDA";
+        case HeaterCommissioning::Fault::NtcResistanceLimit: return "LIMITE NTC";
         case HeaterCommissioning::Fault::FanUnavailable: return "VENTOLA NON AVVIATA";
         case HeaterCommissioning::Fault::FanLost: return "VENTOLA / COMANDO";
         case HeaterCommissioning::Fault::OverallTimeout: return "TIMEOUT";
@@ -471,9 +471,9 @@ class Ui {
                  uint32_t coolingSecondsLeft, bool csvReady, bool csvSaveFailed) {
     display_.drawRBox(2, 1, 124, 15, 2);
     display_.setDrawColor(0);
-    text(3, 12, 122, "! ALLARME - HEATER OFF", u8g2_font_5x8_tf, Align::Center);
+    text(3, 12, 122, "! ALLARME / HEAT OFF", u8g2_font_6x13B_tf, Align::Center);
     display_.setDrawColor(1);
-    text(3, 28, 122, faultText(ntcFault, pulseFault), u8g2_font_6x10_tf, Align::Center);
+    text(3, 28, 122, faultText(ntcFault, pulseFault), u8g2_font_6x13B_tf, Align::Center);
     char line[32];
     if (coolingSecondsLeft > 0)
       snprintf(line, sizeof(line), "RAFFR. %02lu:%02lu",
@@ -481,7 +481,7 @@ class Ui {
                static_cast<unsigned long>(coolingSecondsLeft%60UL));
     else snprintf(line, sizeof(line), "%s", csvSaveFailed ? "ERRORE CSV" :
                   csvReady ? "CSV SALVATO" : "HEATER OFF");
-    text(3, 44, 122, line, u8g2_font_6x10_tf, Align::Center);
-    text(3, 59, 122, "M: SILENZIA ALLARME", u8g2_font_5x8_tf, Align::Center);
+    text(3, 44, 122, line, u8g2_font_6x13B_tf, Align::Center);
+    text(3, 59, 122, "M: SILENZIA ALLARME", u8g2_font_6x13B_tf, Align::Center);
   }
 };

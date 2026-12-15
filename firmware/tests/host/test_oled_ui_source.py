@@ -8,8 +8,8 @@ for token in (
     'header("SLEWFORM")', 'header("IMPOSTA CICLO")',
     'header("ESSICCAZIONE"', 'header("IMPOSTAZIONI"',
     'header("DIAGNOSTICA")', 'header("RAFFREDDAMENTO")',
-    '"CICLO TERMINATO"', '"! ALLARME - HEATER OFF"',
-    'u8g2_font_helvB18_tf', 'display_.getUTF8Width(value)',
+    '"CICLO TERMINATO"', '"! ALLARME / HEAT OFF"',
+    'u8g2_font_9x18B_tf', 'display_.getUTF8Width(value)',
     '118UL*elapsed/total', 'remainingSeconds, true',
     'settings.thermal.ntcRearmC', 'settings.thermal.ntcPauseC',
     'settings.thermal.ntcFaultC', 'settings.thermal.airFaultC',
@@ -33,3 +33,9 @@ assert 'buzzer.playStartup(millis());' in app
 assert 'buzzer.playComplete(nowMs);' in app
 assert 'buzzer.playCommissionFaultOnce(nowMs);' in app
 print("PASS UI8 presentation contract: actual values, live fault mapping, cooldown, no obsolete prompts; no physical test")
+
+# Typography regression: no miniature fonts or fallback to 5x8.
+assert 'u8g2_font_6x13B_tf' in ui
+assert 'u8g2_font_9x18B_tf' in ui
+assert 'u8g2_font_5x8' not in ui and 'u8g2_font_helv' not in ui
+assert 'right[0] ? 77 : 122' in ui
