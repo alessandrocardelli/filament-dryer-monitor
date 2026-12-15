@@ -1,6 +1,6 @@
 # Current project state
 
-State updated 2026-12-15: six-hour AIR50 CSV received, first target89min33s, 26 AIR thermostat OFF/ON pairs, AIR max50.03°C, sampled low48.06°C after first target, nominal NTC max106.42°C, commanded duty86.25%, no logged faults, normal timer/cooldown. Same-temperature AH peak23.04g/m³ at104min, final thermostat OFF20.02g/m³ at353min (-13.1%); last-hour AH mean19.49g/m³, no demonstrated dry endpoint. Operator reports SANWA electronics compartment air follows chamber AIR (~50°C at regulation), no Wi-Fi issues during this cycle, silica not weighed. Exact silica setup and component temperatures remain unknown. [Results](THERMAL_EXPERIMENT_LEDGER.md#15-december-2026--six-hour-air50-loaded-cycle). No autonomous qualification; Wi-Fi recovery defect remains open.
+State updated 2026-12-15: six-hour AIR50 CSV received, first target89min33s, 26 AIR thermostat OFF/ON pairs, AIR max50.03°C, sampled low48.06°C after first target, nominal NTC max106.42°C, commanded duty86.25%, no logged faults, normal timer/cooldown. Same-temperature AH peak23.04g/m³ at104min, final thermostat OFF20.02g/m³ at353min (-13.1%); last-hour AH mean19.49g/m³, no demonstrated dry endpoint. Operator reports SANWA electronics compartment air follows chamber AIR (~50°C at regulation), no Wi-Fi issues during this cycle, silica not weighed. Exact silica setup and component temperatures remain unknown. [Results](THERMAL_EXPERIMENT_LEDGER.md#15-december-2026--six-hour-air50-loaded-cycle). Normal six-hour operation at AIR50 demonstrated. Operator clarified the 7 Dec network loss was intentionally induced by turning off his phone hotspot; automatic reconnection failed when it was turned back on. Non-blocking network refinement, not a spontaneous failure. Existing protection requirements remain; no further identical thermal trials needed.
 
 ## Current firmware and evidence
 
@@ -42,7 +42,7 @@ Original 22 experimental branch HEADs preserved by archive tags (see [consolidat
 
 [Ledger with original CSV, complete Sanwa readings, protocols and analyses](THERMAL_EXPERIMENT_LEDGER.md). Do not repeat S9A/S9B or retrieve the already recovered S9B fault again.
 
-**Measurement roles:** SHT45 = chamber AIR temperature/RH; NTC = heater thermistor resistance (and nominal °C only with the confirmed new Vishay installed); Sanwa RD701/K = **historical** independent local PLATE contact measurement, **currently removed**. These measurements are not interchangeable. CSV heater/fan fields are commands, not current, RPM or airflow measurements. RH decrease alone is not proof of filament drying.
+**Measurement roles:** SHT45 = chamber AIR temperature/RH; NTC = heater thermistor resistance (and nominal °C only with the confirmed new Vishay installed); Sanwa RD701/K = historical independent local PLATE contact measurement, subsequently moved to the electronics-compartment air (operator report 7 and 15 Dec). These measurements are not interchangeable. CSV heater/fan fields are commands, not current, RPM or airflow measurements. RH decrease alone is not proof of filament drying.
 
 ## Software evidence and experimental envelope
 
@@ -69,7 +69,7 @@ On 1 November the operator reported persistence and START/STOP functioning with 
 - AIR rose only49.61→49.82°C between50–60min: near-plateau in those conditions, not a global ceiling. Ambient ~16°C is the operator's retrospective estimate, not an independent trace; initial AIR17.13°C was inside the box. A guaranteed ambient25°C prediction is unsupported.
 - Exact board image and CSV metadata remain uncertain; flash use is95%. Do not reconstruct missing observations retroactively.
 
-**Next action:** diagnose and correct Wi-Fi reconnect/AP/mDNS recovery in UI6 with nonheating tests, preserving logging and heater safety. Six-hour AIR50 regulation and normal cooldown now observed; no identical repeat required. Electronics compartment air observation now supplied; independently assess component/TCO/material margins before autonomous operation. Drying endpoint remains unverified. No threshold increase or new heat authorized.
+**Next action:** consolidate remaining product firmware functions on the existing experimental branch; first review actual fan/cycle behavior and remaining UI/profile requirements against the existing specifications, without reopening the demonstrated AIR50 regulation. Hotspot reconnection is a minor backlog item; retain all protection logic and existing physical safety requirements. No new heat or limits authorized.
 
 ## Current experimental UI6 — verified source and limited physical J7 confirmation; 26 November
 
