@@ -79,7 +79,7 @@ On 1 November the operator reported persistence and START/STOP functioning with 
 - AIR rose only49.61→49.82°C between50–60min: near-plateau in those conditions, not a global ceiling. Ambient ~16°C is the operator's retrospective estimate, not an independent trace; initial AIR17.13°C was inside the box. A guaranteed ambient25°C prediction is unsupported.
 - Exact board image and CSV metadata remain uncertain; flash use is95%. Do not reconstruct missing observations retroactively.
 
-**Next action:** UI9.2 rejected on visual density; assess preview-only spatial layout study before any firmware implementation. No upload or physical test.
+**Next action:** review actual sparse two-band study with operator; no upload or firmware change until visual acceptance.
 
 ## Current experimental UI6 — verified source and limited physical J7 confirmation; 26 November
 
@@ -94,3 +94,7 @@ On 1 November the operator reported persistence and START/STOP functioning with 
 ## Historical detail and provenance
 
 The [complete pre-correction checkpoint](https://github.com/alessandrocardelli/filament-dryer-monitor/blob/95aa47740f1992970135f6278dee8f85a0dfe508/docs/PROJECT_STATE.md) preserves the chronological source/CI hashes, OEM comparisons and their measurement caveats, NTC/Sanwa reasoning, PETG scope, operator quotations and earlier proposals. Earlier CURRENT/NEWEST/NOT FLASHED/NEXT statements there are dated history, superseded by the table above. Raw CSV, session records, decisions and firmware are unchanged.
+
+
+
+**Actual sparse preview:** source `6d58fbd4dbf75c13fbd70a95ac667db22e8015f3`, [CI #49526817840 PASS](https://github.com/alessandrocardelli/filament-dryer-monitor/actions/runs/49526817840), [gallery artifact](https://github.com/alessandrocardelli/filament-dryer-monitor/actions/runs/49526817840/artifacts/16870194027). 62 native frames, zero audit findings; review the actual images (not aesthetic approval). [Evidence](evidence/ui/spatial-study/run-report.txt). Study intentionally removes permanent Wi-Fi icon and main-screen progress bar, relocates setpoint and heater status to M diagnostics. User acceptance pending. Actual firmware untouched.
