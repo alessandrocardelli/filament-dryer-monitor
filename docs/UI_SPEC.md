@@ -151,6 +151,8 @@ A later firmware revision may permit controlled in-cycle edits, but that is not 
 
 ## 6. OLED content
 
+UI9 study: clean two-column large numerical display; status and timer occupy separate bottom bands; regular labels, bold selected values, inverse selection and simple status symbols. No state/button/control changes. Candidate subject to actual native framebuffer review; not yet operator accepted.
+
 **Preview-first review:** all future OLED design changes must be rendered from actual Ui.h with the exact U8g2 library via `tools/oled_preview/run.sh`; review the native 128×64 pixel output and layout findings before asking the operator to flash. Compilation alone does not demonstrate visual quality. Host simulation excludes physical OLED contrast, optics and I2C timing. Verified 53 actual frames byte-identical to uninstrumented renderer; UI8.1 standby text intersects header rule. See [native preview evidence](evidence/ui/UI8.1-preview/run-report.txt).
 
 UI8.1 typography: Operator feedback 15 Dec: UI8 fonts difficult to read on real OLED; precise installed revision and photos not supplied. UI8.1 replaces miniature/proportional text with fixed-pitch bold X11 6x13B labels and 9x18B numbers, shortens labels and redistributes rows. No changes to application loop, control, navigation, buzzer or data; display only. Visual readability remains to be confirmed on hardware.

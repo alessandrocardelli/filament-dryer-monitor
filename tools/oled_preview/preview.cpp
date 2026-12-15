@@ -98,6 +98,9 @@ class PreviewDisplay : public U8G2 {
   void drawRFrame(u8g2_uint_t x,u8g2_uint_t y,u8g2_uint_t w,u8g2_uint_t h,u8g2_uint_t r) {
     outline("rounded frame",[&]{U8G2::drawRFrame(x,y,w,h,r);});
   }
+  void drawFrame(u8g2_uint_t x,u8g2_uint_t y,u8g2_uint_t w,u8g2_uint_t h) {
+    outline("frame",[&]{U8G2::drawFrame(x,y,w,h);});
+  }
   void drawCircle(u8g2_uint_t x,u8g2_uint_t y,u8g2_uint_t r,uint8_t opt=U8G2_DRAW_ALL) {
     outline("circle",[&]{U8G2::drawCircle(x,y,r,opt);});
   }
@@ -192,9 +195,13 @@ int main(int argc,char **argv) {
   f.locked=true;capture("standby-locked",f);
   f.sensor.valid=false;capture("standby-invalid",f);
   f=Fixture{};f.sensor.temperatureC=-9.9f;f.sensor.humidityRh=100;capture("standby-edge",f);
+  f=Fixture{};f.settings.cycle.material=MaterialProfile::Manual;f.settings.cycle.durationMinutes=720;
+  capture("standby-manual",f);
+  f.sensor.temperatureC=-40.0f;f.sensor.humidityRh=100;capture("standby-sensor-edge",f);
   f=Fixture{};f.ip=nullptr;f.ssid="FilamentDryer-ABCD";f.password="Ab3dE5fG";capture("wifi-setup",f);
   f=Fixture{};f.state=AppState::Setup;
   capture("setup-profile",f);f.setup=SetupField::Temperature;capture("setup-temp",f);
+  f.setup=SetupField::Profile;f.settings.cycle.material=MaterialProfile::Manual;capture("setup-manual",f);
   f.setup=SetupField::Duration;f.settings.cycle.material=MaterialProfile::Manual;
   f.settings.cycle.durationMinutes=720;f.settings.cycle.targetTempC=55;capture("setup-duration-max",f);
   f=Fixture{};f.state=AppState::Settings;
@@ -203,6 +210,8 @@ int main(int argc,char **argv) {
   f=Fixture{};f.state=AppState::Drying;f.fan=100;f.heat=true;f.phase=2;
   f.sensor.temperatureC=49.2f;f.sensor.humidityRh=24.6f;f.ntc.temperatureC=106.4f;f.ntc.resistanceOhms=5154.4f;
   capture("drying",f);
+  f.remaining=43200;f.settings.cycle.durationMinutes=720;capture("drying-12h",f);
+  f.remaining=9420;f.settings.cycle.durationMinutes=480;
   f.heat=false;f.phase=3;f.wait=3;capture("drying-air-wait",f);
   f.wait=2;capture("drying-ntc-wait",f);
   f.settings.cycle.material=MaterialProfile::Manual;f.remaining=1;capture("drying-manual-end",f);

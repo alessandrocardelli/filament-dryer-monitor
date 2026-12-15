@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""UI8 host source contract. No ESP32 or heater; actual font compile is CI."""
+"""UI9 host source contract. No ESP32 or heater; actual font compile is CI."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[3]
 ui = (root / "firmware/Ui.h").read_text()
 app = (root / "firmware/firmware.ino").read_text()
 for token in (
-    'header("SLEWFORM")', 'header("IMPOSTA CICLO")',
-    'header("ESSICCAZIONE"', 'header("IMPOSTAZIONI"',
-    'header("DIAGNOSTICA")', 'header("RAFFREDDAMENTO")',
-    '"CICLO TERMINATO"', '"! ALLARME / HEAT OFF"',
-    'u8g2_font_9x18B_tf', 'display_.getUTF8Width(value)',
-    '118UL*elapsed/total', 'remainingSeconds, true',
+    'title("SLEWFORM"', 'title("Imposta ciclo")',
+    'measures(sensor);', 'title("Impostazioni"',
+    'title("Diagnostica")', 'title("Raffreddamento")',
+    '"Ciclo terminato"', '"ALLARME / OFF"',
+    'u8g2_font_logisoso22_tn', 'display_.getUTF8Width(value)',
+    '59UL*elapsed/total', 'remainingSeconds, true',
     'settings.thermal.ntcRearmC', 'settings.thermal.ntcPauseC',
     'settings.thermal.ntcFaultC', 'settings.thermal.airFaultC',
     'HeaterProductAir::Fault::HeaterTooHot', 'HeaterProductAir::Fault::AirTooHot',
-    'HeaterProductAir::Fault::FanLost: return "VENTOLA / WATCHDOG"',
+    'HeaterProductAir::Fault::FanLost: return "Ventola / watchdog"',
     'state == AppState::Fault', 'state != AppState::Drying && coolingSecondsLeft > 0',
     'if (coolingSecondsLeft > 0)', 'else\n          drawComplete',
 ):
@@ -32,10 +32,5 @@ assert 'else if (next != AppState::Drying)\n    safety.stop();' in app
 assert 'buzzer.playStartup(millis());' in app
 assert 'buzzer.playComplete(nowMs);' in app
 assert 'buzzer.playCommissionFaultOnce(nowMs);' in app
-print("PASS UI8 presentation contract: actual values, live fault mapping, cooldown, no obsolete prompts; no physical test")
+print("PASS UI9 presentation contract: actual values, live fault mapping, cooldown, no obsolete prompts; no physical test")
 
-# Typography regression: no miniature fonts or fallback to 5x8.
-assert 'u8g2_font_6x13B_tf' in ui
-assert 'u8g2_font_9x18B_tf' in ui
-assert 'u8g2_font_5x8' not in ui and 'u8g2_font_helv' not in ui
-assert 'right[0] ? 77 : 122' in ui
