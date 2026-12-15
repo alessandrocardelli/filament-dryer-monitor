@@ -148,7 +148,7 @@ static void enterState(AppState next, uint32_t nowMs) {
         buzzer.playCommissionFaultOnce(nowMs);
       else
         buzzer.startFaultAlarm(nowMs);
-      Serial.println("STATE -> FAULT: HEATER OFF; watch Sanwa during cooldown");
+      Serial.println("STATE -> FAULT: HEATER OFF");
       break;
     case AppState::Boot:
       fan.stop();
@@ -250,6 +250,12 @@ static void handleButtonEvent(ButtonId id, ButtonEventType type) {
     return;
   }
   ui.noteInteraction(nowMs);
+
+  // The cooldown screen is a presentation of the existing fan-overrun.
+  // Do not enter SETUP/SETTINGS (whose state entry stops the fan), or
+  // acknowledge COMPLETE, until the existing cooldown has ended.
+  if ((appState == AppState::Standby || appState == AppState::Complete) &&
+      safety.coolingRequired(nowMs)) return;
 
   if (appState != AppState::Fault) {
     maybePlayKeyClick(type, nowMs);
@@ -491,17 +497,14 @@ void loop() {
     enterState(AppState::Complete, nowMs);
   }
 
-  // Nonblocking prompt: defer behind any currently active buzzer sound.
-  // FAULT already cancelled reminders in enterState; never mask its alarm.
+  // Preserve the established periodic/post-OFF trace sampling schedule,
+  // but no longer beep for the retired heater-contact Sanwa measurement.
+  // Startup, button, completion and fault sound policies are unchanged.
   bool sanwaCue = false;
   if (AppConfig::kHeaterStep09TrialMode &&
-      appState != AppState::Fault && sanwaReminder.due(nowMs) &&
-      buzzer.tryPlaySanwaReminder(nowMs)) {
+      appState != AppState::Fault && sanwaReminder.due(nowMs)) {
     sanwaReminder.consume(nowMs);
     sanwaCue = true;
-    Serial.print("SANWA_READ @ms=");
-    Serial.println(nowMs);
-    network.note("SANWA READ NOW");
   }
 
   if (loggingSession &&
@@ -688,7 +691,7 @@ void loop() {
        !cycle.isRunning() && !safety.coolingRequired(nowMs) && !safety.heaterOn();
   network.tick(nowMs, !safety.heaterOn(), canOta);
 
-  ui.updateSleep(nowMs, appState);
+  ui.updateSleep(nowMs, appState, safety.coolingRequired(nowMs));
   const bool wordmarkJustRevealed =
       ui.render(nowMs, appState, setupField, settingsField, settings,
                 sht45.snapshot(), ntc.snapshot(),
@@ -702,7 +705,7 @@ void loop() {
                 network.setupApActive() ? network.setupPass() : nullptr,
                 network.connected() ? network.address().c_str() : nullptr,
                 safety.coolingSecondsRemaining(nowMs),
-                csvSavedThisRun, csvSaveFailed,
+                csvFinalSavedThisRun, csvSaveFailed,
                 safety.feedbackWaitReason(nowMs, ntc.snapshot().resistanceOhms),
                 sanwaReminder.active(),
                 sanwaReminder.secondsUntilNext(nowMs),

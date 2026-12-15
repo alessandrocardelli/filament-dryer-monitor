@@ -151,6 +151,8 @@ A later firmware revision may permit controlled in-cycle edits, but that is not 
 
 ## 6. OLED content
 
+**UI8 presentation update (15 Dec, operator approved implementation):** replaces the historical wireframes below with a coherent monochrome layout. STANDBY shows SLEWFORM, connection indicator, AIR/RH and selected profile/target/duration (or unconfigured limits message); SETUP three aligned rows with highlighted rounded selection; SETTINGS six existing fields with large centered values; DRYING displays profile, AIR/RH, setpoint, actual heat/wait status, timer-derived progress and remaining time. M retains the technical page with actual NVS NTC rearm/pause/hard and AIR hard values. Existing cooldown is presented as its own countdown page after timer expiry or STOP; menu/acknowledgement blocked while that pre-existing cooldown runs, preventing menu entry from stopping fan. COMPLETE is displayed after cooldown, with final CSV status. Fault display uses active HeaterProductAir codes; shared code8 is conservatively labelled fan/watchdog. No artificial safety limits or automatic humidity stop; all original button meanings, boot logo/chime and independent control remain. Obsolete Sanwa measurement beeps are silenced, its sampling clock retained for trace continuity. No physical screenshot yet.
+
 The display is 128×64 monochrome. Layouts below are functional wireframes, not final pixel-perfect artwork.
 
 ### 6.1 BOOT
