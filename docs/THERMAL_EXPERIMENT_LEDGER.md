@@ -260,6 +260,25 @@ First target at 91min20s; regulation observed for remaining 28min40s, not an eig
 
 Comparison with original 7 Dec first loaded CSV: initial AIR18.95 vs18.51°C, initial RH56.09 vs42.24%, initial AH9.09 vs6.67g/m³; AIR at60min45.23 vs47.11; final AH26.07 vs21.39g/m³ (-17.95%), dew28.48 vs25.09°C, RH32.65 vs27.60%. Peak AH22.90g/m³ at6311.308s, dew26.31°C. Faster heating/lower vapor density observed; no causal isolation of desiccant effect, since initial moisture conditions differ and spool previously heated. Cannot derive absorbed water or certify filament dry. Actual silica setup and PCB temperature remain missing. No Wi-Fi behavior documented for this repeat; prior reconnection defect remains open. Next priority remains cold Wi-Fi recovery diagnosis. No firmware changes or durable operational limits approved.
 
+### 15 December 2026 — six-hour AIR50 loaded cycle
+
+CSV received 15 Dec; no absolute timestamp in CSV. Context is proposed six-hour loaded PLA+ cycle with regenerated ISOLATECH orange-to-green silica gel, but actual spool identity, silica mass/regeneration/weight change, SANWA electronics compartment temperature, actual firmware/build, threshold readback, supply, preflight and network behavior not supplied. No new protocol was committed before this run; no operating limits approved.
+
+[Original CSV](evidence/thermal/2026-12-15-PLAplus-AIR50-6h-raw.csv): 23614 bytes, 420 records, SHA256 9e19ab6e6101a7af606c44399fa708c95954d074f8d7b2551e590f6e1d092caa, Git blob f0b42b851fef0f18784b6b53ad121a42610a0f58 verified against original before archive commit fe3d819144318eab69a0563ead70aa3b5d551678. Time origin ms56429. NTC nominal log-R interpolation per VishayNtcCurve.h. Humidity derived using prior Magnus equations; hourly means time-weighted with last sample held until next sample, not simple row averages.
+
+Initial AIR17.98°C/RH46.18%. First AIR target-triggered OFF at5372.956s (89min33s). 26 thermostat OFF/ON pairs; OFF50.00–50.03°C, rearm48.94–49.00°C, sampled minimum after first target48.06°C. AIR max50.03°C, nominal NTC max106.42°C (5154.4Ω); commanded ON18629.139s/21600s=86.246%; all validity flags1, both fault columns0, max loop gap40ms, AIR age2008ms, NTC age488ms. Timer OFF at21600s (AIR49.19°C, RH24.39%, AH19.44g/m³, dew23.52°C). Fan command100% during heat and until21689.999s, then0; final sample21720s. Sampled post-OFF AIR peak49.24°C. Commands are not independently measured heater current/airflow. Observed six-hour regulation and timer/cooldown PASS; not proof of component safety or unattended qualification.
+
+| Hour | AIR mean °C | RH mean % | AH mean g/m³ | Dew mean °C | Heater command duty % |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 39.102 | 34.078 | 16.644 | 20.047 | 99.8 |
+| 2 | 48.846 | 28.167 | 22.092 | 25.636 | 91.1 |
+| 3 | 49.003 | 27.786 | 21.954 | 25.539 | 84.1 |
+| 4 | 49.049 | 26.655 | 21.107 | 24.879 | 81.0 |
+| 5 | 49.054 | 25.519 | 20.213 | 24.155 | 81.1 |
+| 6 | 49.045 | 24.622 | 19.494 | 23.553 | 80.3 |
+
+For a same-temperature comparison, use samples at thermostat OFF rather than arbitrary timer endpoints: first OFF at89.55min AH22.973g/m³; peak at103.9684min AIR50.00°C RH27.83%, AH23.039g/m³, dew26.411°C; final thermostat OFF at352.896min AIR50.01°C RH24.17%, AH20.018g/m³, dew24.049°C. AH reduced13.11% from peak; after peak, all 24 subsequent OFF samples decrease monotonically. Last-hour mean still decreasing; no demonstrated dry endpoint. Peak AH in prior two cycles was at93 and105min; this run corroborates timing and shows a sustained decline at comparable AIR. No mass balance or controlled silica comparison; reduced chamber vapor density is not direct measurement of spool moisture or silica uptake. No proof that the spool is fully dry. The remaining electronics/TCO/material margin and Wi-Fi recovery work must not be inferred from this CSV. No firmware changes or new heating authorization.
+
 ## Latest completed physical sessions and candidate
 
 | Session | Protocol / source identity | Evidence and result |
