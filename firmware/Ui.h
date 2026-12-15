@@ -224,8 +224,8 @@ class Ui {
   }
 
   void header(const char *title, const char *right = "") {
-    text(3, 10, 89, title, u8g2_font_6x10_tf);
-    if (right[0]) text(91, 10, 34, right, u8g2_font_5x8_tf, Align::Right);
+    text(3, 10, right[0] ? 82 : 122, title, u8g2_font_6x10_tf);
+    if (right[0]) text(86, 10, 39, right, u8g2_font_5x8_tf, Align::Right);
     display_.drawHLine(3, 13, 122);
   }
 
@@ -367,7 +367,7 @@ class Ui {
     const uint32_t total = static_cast<uint32_t>(settings.durationMinutes)*60UL;
     const uint32_t elapsed = total > remainingSeconds ? total - remainingSeconds : 0;
     const uint8_t filled = total ? static_cast<uint8_t>(118UL*elapsed/total) : 0;
-    if (filled) display_.drawBox(5, 51, filled, 1);
+    if (filled) display_.drawBox(5, 50, filled, 3);
     hhmm(time, sizeof(time), remainingSeconds, true);
     text(3, 63, 77, "RIMANENTE", u8g2_font_5x8_tf);
     text(82, 63, 43, time, u8g2_font_helvB10_tf, Align::Right);
