@@ -1,0 +1,76 @@
+Source: a570e35cb0aad95ffc2e53b4c4a2d7fb373f6e59
+Firmware renderer: HOT-261215-UI9.2
+U8g2: 2.36.19, upstream commit 46b7f48bcb7bde787d214352873fba9baeccfb71
+CI: https://github.com/alessandrocardelli/filament-dryer-monitor/actions/runs/49522834898
+Job: 152466575853
+Artifact: 16869222688, 136526 bytes, SHA256 209000b0146ce03ac113a2bea282f11dbfb9373b331c988e55c802d8fd341ac5.
+ESP32 firmware CI #49522834912: in_progress/pending at documentation update; source a570e35cb0aad95ffc2e53b4c4a2d7fb373f6e59.
+Synthetic inputs only. No physical device or new heated test. Exact job-log extracts and eight representative PNGs preserved.
+
+FRAME boot-00 pixels=350 issues=0
+FRAME boot-01 pixels=356 issues=0
+FRAME boot-02 pixels=384 issues=0
+FRAME boot-03 pixels=414 issues=0
+FRAME boot-04 pixels=458 issues=0
+FRAME boot-05 pixels=506 issues=0
+FRAME boot-06 pixels=564 issues=0
+FRAME boot-07 pixels=614 issues=0
+FRAME boot-08 pixels=642 issues=0
+FRAME boot-09 pixels=648 issues=0
+FRAME boot-10 pixels=652 issues=0
+FRAME boot-11 pixels=654 issues=0
+FRAME boot-wordmark pixels=882 issues=0
+PASS: 721 timer values fit 55px; maximum 48px at 10:00
+FRAME standby pixels=1523 issues=0
+FRAME firmware-id pixels=853 issues=0
+FRAME standby-offline pixels=1502 issues=0
+FRAME standby-locked pixels=1610 issues=0
+FRAME standby-invalid pixels=1061 issues=0
+FRAME standby-edge pixels=1430 issues=0
+FRAME standby-manual pixels=1497 issues=0
+FRAME standby-sensor-edge pixels=1330 issues=0
+FRAME wifi-setup pixels=1171 issues=0
+FRAME setup-profile pixels=1572 issues=0
+FRAME setup-temp pixels=1590 issues=0
+FRAME setup-manual pixels=1439 issues=0
+FRAME setup-duration-max pixels=1667 issues=0
+FRAME settings-1 pixels=1195 issues=0
+FRAME settings-2 pixels=1086 issues=0
+FRAME settings-3 pixels=1116 issues=0
+FRAME settings-4 pixels=1145 issues=0
+FRAME settings-5 pixels=1165 issues=0
+FRAME settings-6 pixels=1207 issues=0
+FRAME settings-unset pixels=1278 issues=0
+FRAME drying pixels=1975 issues=0
+FRAME drying-12h pixels=1811 issues=0
+FRAME drying-0859 pixels=1923 issues=0
+FRAME drying-1111 pixels=1729 issues=0
+FRAME drying-prerun pixels=1957 issues=0
+FRAME drying-air-wait pixels=1988 issues=0
+FRAME drying-ntc-wait pixels=1977 issues=0
+FRAME drying-manual-end pixels=2066 issues=0
+FRAME drying-rh-max pixels=2002 issues=0
+FRAME drying-invalid pixels=1500 issues=0
+FRAME diagnostics pixels=1176 issues=0
+FRAME cooling-complete pixels=1431 issues=0
+FRAME cooling-stop pixels=1435 issues=0
+FRAME complete pixels=967 issues=0
+FRAME complete-saving pixels=1001 issues=0
+FRAME complete-error pixels=900 issues=0
+FRAME fault-1 pixels=2346 issues=0
+FRAME fault-2 pixels=2304 issues=0
+FRAME fault-3 pixels=2353 issues=0
+FRAME fault-4 pixels=2364 issues=0
+FRAME fault-5 pixels=2212 issues=0
+FRAME fault-6 pixels=2350 issues=0
+FRAME fault-7 pixels=2360 issues=0
+FRAME fault-8 pixels=2197 issues=0
+FRAME fault-ntc-open pixels=2197 issues=0
+FRAME fault-ntc-short pixels=2361 issues=0
+FRAME fault-cooled pixels=2349 issues=0
+Rendered 60 actual framebuffers
+PASS: 60 audited frames byte-identical to uninstrumented Ui.h + U8g2
+PASS: verified 60 native framebuffer / PGM / PNG conversions and distinct states
+SHA256 digest of uploaded artifact zip is 209000b0146ce03ac113a2bea282f11dbfb9373b331c988e55c802d8fd341ac5
+Artifact oled-preview-a570e35cb0aad95ffc2e53b4c4a2d7fb373f6e59.zip successfully finalized. Artifact ID 16869222688
+Artifact oled-preview-a570e35cb0aad95ffc2e53b4c4a2d7fb373f6e59 has been successfully uploaded! Final size is 136526 bytes. Artifact ID is 16869222688
