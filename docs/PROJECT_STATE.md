@@ -4,6 +4,8 @@ State updated 2026-12-15: six-hour AIR50 CSV received, first target89min33s, 26 
 
 ## Current firmware and evidence
 
+**UI7 candidate (15 Dec, not flashed):** browser-only absolute humidity and dew point on both dashboard pages; selectable historical AIR/RH/AH/dew chart using actual elapsed CSV timestamps. Raw CSV schema, network endpoints, heater/fan control, limits, timers and stored settings are unchanged. Existing UI6 remains the last physically exercised image; UI7 build and CI status must be checked before upload. No new heating authorization.
+
 | Line | Actual status |
 | --- | --- |
 | `main` | SAFE BRING-UP, not heater-capable; nonheating stable application. Current docs/governance commits do not change hardware GPIO control. |
@@ -69,7 +71,7 @@ On 1 November the operator reported persistence and START/STOP functioning with 
 - AIR rose only49.61→49.82°C between50–60min: near-plateau in those conditions, not a global ceiling. Ambient ~16°C is the operator's retrospective estimate, not an independent trace; initial AIR17.13°C was inside the box. A guaranteed ambient25°C prediction is unsupported.
 - Exact board image and CSV metadata remain uncertain; flash use is95%. Do not reconstruct missing observations retroactively.
 
-**Next action:** consolidate remaining product firmware functions on the existing experimental branch; first review actual fan/cycle behavior and remaining UI/profile requirements against the existing specifications, without reopening the demonstrated AIR50 regulation. Hotspot reconnection is a minor backlog item; retain all protection logic and existing physical safety requirements. No new heat or limits authorized.
+**Next action:** verify UI7 dashboard-only candidate using host tests and exact ESP32 build; subsequently check its read-only display in STANDBY and graph using existing CSV samples. No new heated test required. Preserve existing fan100% and 90s cooldown behavior, current presets and all protections; hotspot reconnection is a minor backlog item.
 
 ## Current experimental UI6 — verified source and limited physical J7 confirmation; 26 November
 

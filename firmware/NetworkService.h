@@ -492,6 +492,10 @@ summary{font-size:13px;font-weight:700;color:#096d73;cursor:pointer}
 <div class="value" id="air">--</div><div class="hint">SHT45 · camera di essiccazione</div></div>
 <div class="card metric main"><div class="kicker"><span class="glyph">%</span>Umidità relativa</div>
 <div class="value" id="rh">--</div><div class="hint">SHT45 · camera di essiccazione</div></div>
+<div class="card metric"><div class="kicker"><span class="glyph">A</span>Umidità assoluta</div>
+<div class="value" id="ah">--</div><div class="hint">Calcolata · g/m³</div></div>
+<div class="card metric"><div class="kicker"><span class="glyph">D</span>Punto di rugiada</div>
+<div class="value" id="dew">--</div><div class="hint">Calcolato · °C</div></div>
 <div class="card metric"><div class="kicker"><span class="glyph">Ω</span>NTC piastra</div>
 <div class="value" id="ntc">--</div><div class="hint" id="ntcR">NTC Vishay · -- kΩ</div></div>
 <div class="card metric"><div class="kicker"><span class="glyph">H</span>Riscaldatore</div>
@@ -503,11 +507,14 @@ summary{font-size:13px;font-weight:700;color:#096d73;cursor:pointer}
 </section>
 <div class="section-title"><h2>Storico e grafico</h2><small>Registro RAM e CSV</small></div>
 <section class="card panel">
-<div class="panel-head"><h2>Andamento temperatura aria</h2><span class="tag">SHT45</span></div>
+<div class="panel-head"><h2>Andamento del ciclo</h2><span class="tag">SHT45</span></div>
+<label for="trendMetric">Grandezza: </label><select id="trendMetric" onchange="renderHistory()">
+<option value="air">Temperatura aria (°C)</option><option value="rh">Umidità relativa (%)</option>
+<option value="ah">Umidità assoluta (g/m³)</option><option value="dew">Punto di rugiada (°C)</option></select>
 <p class="description">Andamento dei campioni registrati. Il grafico si aggiorna quando il
 servizio HTTP principale è disponibile; durante il riscaldamento lo storico può restare sospeso.</p>
 <div class="chartwrap"><canvas id="trend" width="850" height="220" role="img"
-aria-label="Grafico temperatura aria registrata nel tempo"></canvas></div>
+aria-label="Grafico dei campioni nel tempo"></canvas></div>
 <div class="linkrow">
 <a class="linkbutton" href="/api/history.csv">Esporta campioni CSV</a>
 <a class="linkbutton" href="/api/last-test.csv">Ultimo test salvato</a>
@@ -521,7 +528,7 @@ aria-label="Grafico temperatura aria registrata nel tempo"></canvas></div>
 <section class="card panel">
 <div class="panel-head"><h2>Console eventi</h2><span class="tag">LOG</span></div>
 <pre id="events">...</pre>
-<p class="description">I valori NTC sono resistenze, non temperature della piastra.
+<p class="description">La temperatura NTC è ricavata dalla curva nominale Vishay; il valore in kΩ è la resistenza misurata.
 La temperatura AIR è quella del sensore SHT45. Il grafico non sostituisce le
 protezioni locali del riscaldatore.</p>
 </section>
@@ -531,6 +538,23 @@ mantengono le limitazioni del firmware.</footer>
 </main>
 <script>
 const $=x=>document.getElementById(x);
+// Display-only Magnus approximation, identical on both dashboards.
+// T in °C, RH in %, vapor pressure in hPa, absolute humidity in g/m³.
+// Reject invalid readings; dew point is undefined at RH=0.
+// The calculation range is not a heater safety limit.
+function humidityMetrics(t,rh,valid){
+ if(!valid||!Number.isFinite(t)||!Number.isFinite(rh)||t < -40||t > 80||rh < 0||rh > 100)
+  return {ah:null,dew:null};
+ const e=6.112*Math.exp(17.62*t/(243.12+t))*rh/100;
+ const ah=216.7*e/(273.15+t);
+ if(e===0)return {ah,dew:null};
+ const gamma=Math.log(e/6.112);
+ return {ah,dew:243.12*gamma/(17.62-gamma)};
+}
+function metricText(value,unit){
+ return Number.isFinite(value)?value.toFixed(1)+' '+unit:'--';
+}
+
 // During heater ON the device deliberately does not service HTTP. Polling
 // must not treat an old OFF reply as proof that GPIO19 is still OFF.
 let statusReceivedAt=0, statusBusy=false, trialActive=false;
@@ -550,6 +574,7 @@ function refreshTelemetryAge(){
  const elapsed=statusReceivedAt?Date.now()-statusReceivedAt:Infinity;
  if(elapsed>2500){
   $('heat').textContent='NON AGGIORNATO';
+   $('ah').textContent='--';$('dew').textContent='--';
   $('fan').textContent='--';
   $('net').textContent=statusReceivedAt
    ?'Telemetria sospesa ('+Math.round(elapsed/1000)+' s senza aggiornamenti)'
@@ -569,6 +594,9 @@ async function status(){
   trialActive=Boolean(d.cycle)||Number(d.fan_percent)>0;
   $('air').textContent=d.air_valid?d.air_c.toFixed(1)+' °C':'--';
   $('rh').textContent=d.air_valid?d.rh.toFixed(1)+' %':'--';
+  const humidity=humidityMetrics(d.air_c,d.rh,d.air_valid);
+  $('ah').textContent=metricText(humidity.ah,'g/m³');
+  $('dew').textContent=metricText(humidity.dew,'°C');
   $('ntc').textContent=d.ntc_valid?d.ntc_c.toFixed(1)+' °C':'--';
   $('ntcR').textContent=d.ntc_valid
     ? (d.ntc_ohms/1000).toFixed(2)+' kΩ · Vishay nominale'
@@ -596,22 +624,53 @@ async function status(){
   refreshTelemetryAge();
  }
 }
+let historyRows=[];
+function historyPoints(rows,key){
+ const first=rows.length?Number(rows[0][0]):0;
+ return rows.map(row=>{
+  const time=((Number(row[0])-first)>>>0)/60000;
+  const t=Number(row[1]),rh=Number(row[2]),valid=row[4]==='1';
+  const h=humidityMetrics(t,rh,valid);
+  let value=null;
+  if(valid&&Number.isFinite(t)&&Number.isFinite(rh)){
+   if(key==='air')value=t;
+   if(key==='rh'&&rh>=0&&rh<=100)value=rh;
+   if(key==='ah')value=h.ah;
+   if(key==='dew')value=h.dew;
+  }
+  return {time,value};
+ });
+}
+function renderHistory(){
+ const key=$('trendMetric').value||'air';
+ const unit=key==='rh'?'%':key==='ah'?'g/m³':'°C';
+ const points=historyPoints(historyRows,key);
+ const c=$('trend'),g=c.getContext('2d');
+ g.clearRect(0,0,c.width,c.height);
+ const vals=points.filter(p=>Number.isFinite(p.value)).map(p=>p.value);
+ if(vals.length<2)return;
+ const min=Math.floor(Math.min(...vals)-1),max=Math.max(min+1,Math.ceil(Math.max(...vals)+1));
+ const duration=Math.max(1,points[points.length-1].time);
+ g.strokeStyle='#d5dce3';g.beginPath();g.moveTo(60,12);g.lineTo(60,190);g.lineTo(830,190);g.stroke();
+ g.fillStyle='#52626c';g.font='12px sans-serif';g.fillText(max+' '+unit,3,20);g.fillText(min+' '+unit,3,190);
+ g.fillText('0 min',60,211);g.fillText(duration.toFixed(0)+' min',770,211);
+ g.strokeStyle='#087b80';g.lineWidth=2;g.beginPath();
+ let previous=false;
+ for(const p of points){
+  if(!Number.isFinite(p.value)){previous=false;continue;}
+  const x=60+770*p.time/duration,y=190-170*(p.value-min)/(max-min);
+  if(previous)g.lineTo(x,y);else g.moveTo(x,y);
+  previous=true;
+ }
+ g.stroke();
+}
 async function history(){
  if(trialActive)return;
  try { const r=await fetch('/api/history.csv',{cache:'no-store'});if(!r.ok)return;
  const str=await r.text(),lines=str.trim().split('\n');
  $('rows').textContent=lines.slice(-14).join('\n');
- let rows=lines.slice(1).map(x=>x.split(',')).filter(x=>x.length>=10&&x[4]==='1');
- let c=$('trend'),g=c.getContext('2d');
- g.clearRect(0,0,c.width,c.height);
- if(rows.length<2)return;
- let vals=rows.map(x=>Number(x[1]));
- let min=Math.floor(Math.min(...vals)-1),max=Math.ceil(Math.max(...vals)+1);
- if(max<=min)max=min+1;
- g.strokeStyle='#d5dce3';g.beginPath();g.moveTo(35,12);g.lineTo(35,200);g.lineTo(830,200);g.stroke();
- g.fillStyle='#52626c';g.font='12px sans-serif';g.fillText(max+' °C',3,20);g.fillText(min+' °C',3,200);
- g.strokeStyle='#087b80';g.lineWidth=2;g.beginPath();
- vals.forEach((v,i)=>{let x=35+(795*i/(vals.length-1)),y=200-180*(v-min)/(max-min);if(!i)g.moveTo(x,y);else g.lineTo(x,y)});g.stroke();
+ historyRows=lines.slice(1).map(x=>x.split(',')).filter(x=>x.length>=10&&x[0]!==''&&Number.isFinite(Number(x[0])));
+ renderHistory();
  }catch(e){}
 }
 async function events(){try{let r=await fetch('/api/events',{cache:'no-store'});if(r.ok)$('events').textContent=await r.text();}catch(e){}}

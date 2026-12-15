@@ -67,3 +67,27 @@ assert.match(header,/log_truncated/);
 assert.match(element('fastdash').href,/8081/);
 assert.match(header,/if \(\(permitHttp \|\| uploadActive_\) && !ideOtaBusy_\)/);
 console.log('PASS: web source JS parses; phase labels, stale OFF and HTML no-cache verified');
+
+// The actual inline script must reproduce measured CSV psychrometrics.
+const humidity=(t,rh,valid)=>vm.runInContext('humidityMetrics('+t+','+rh+','+valid+')',ctx);
+let measured=humidity(49.23,32.65,true);
+assert.ok(Math.abs(measured.ah-26.0707706)<0.0001);
+assert.ok(Math.abs(measured.dew-28.4824632)<0.0001);
+measured=humidity(18.95,56.09,true);
+assert.ok(Math.abs(measured.ah-9.0933408)<0.0001);
+assert.ok(Math.abs(measured.dew-9.9963821)<0.0001);
+assert.equal(humidity(50,0,true).ah,0);
+assert.equal(humidity(50,0,true).dew,null);
+for(const args of [[50,101,true],[50,-1,true],[50,20,false],[NaN,20,true],[Infinity,20,true],[90,20,true]]){
+ const invalid=humidity(...args);
+ assert.equal(invalid.ah,null);assert.equal(invalid.dew,null);
+}
+console.log('PASS display-only absolute humidity and dew point, invalid/zero RH cases');
+
+// Time axis is elapsed milliseconds, not sample index; preserve invalid gaps.
+const points=vm.runInContext('historyPoints([["1000","49.23","32.65","5000","1"],["61000","50","30","5000","0"],["181000","50","25","5000","1"]],"ah")',ctx);
+assert.equal(points[0].time,0);assert.equal(points[1].time,1);
+assert.equal(points[1].value,null);assert.equal(points[2].time,3);
+assert.ok(Number.isFinite(points[2].value));
+assert.equal(element('ah').textContent,'--');assert.equal(element('dew').textContent,'--');
+assert.match(header,/id="trendMetric"/);

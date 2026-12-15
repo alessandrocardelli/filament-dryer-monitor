@@ -287,6 +287,8 @@ For V1, **relative humidity is not by itself an automatic cycle-termination crit
 
 V1 completion is therefore time/control based. Humidity-driven or trend-driven completion is a future feature.
 
+UI7 dashboard candidate adds read-only absolute humidity (g/m³) and dew point (°C) from SHT45 temperature/RH using the same Magnus approximation as the experimental analysis. Invalid data are displayed as unavailable; zero RH has zero AH and undefined dew point. Both web pages show the live values. The diagnostic page can plot AIR, RH, AH or dew point against elapsed CSV timestamps, using existing logged samples when history access is permitted. Raw CSV and OLED unchanged; derived values never participate in heater/fan/cycle control. Candidate is not yet physically verified.
+
 ## 8. Fan behavior exposed to the UI
 
 V1 exposes the fan as `AUTO` to the normal user.

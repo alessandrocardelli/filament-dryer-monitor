@@ -103,6 +103,10 @@ border-radius:14px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10
 <div class="value" id="air">--</div><div class="hint">Sensore camera SHT45</div></div>
 <div class="card metric main"><div class="kicker"><span class="glyph">%</span>Umidità relativa</div>
 <div class="value" id="rh">--</div><div class="hint">Sensore camera SHT45</div></div>
+<div class="card metric"><div class="kicker"><span class="glyph">A</span>Umidità assoluta</div>
+<div class="value" id="ah">--</div><div class="hint">Calcolata · g/m³</div></div>
+<div class="card metric"><div class="kicker"><span class="glyph">D</span>Punto di rugiada</div>
+<div class="value" id="dew">--</div><div class="hint">Calcolato · °C</div></div>
 <div class="card metric"><div class="kicker"><span class="glyph">Ω</span>NTC piastra</div>
 <div class="value" id="ntc">--</div><div class="hint" id="ntcR">NTC Vishay · -- kΩ</div></div>
 <div class="card metric"><div class="kicker"><span class="glyph">H</span>Riscaldatore</div>
@@ -144,6 +148,23 @@ Non esporre l'ESP32 direttamente a Internet: per accessi esterni usa una VPN.</p
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
+// Display-only Magnus approximation, identical on both dashboards.
+// T in °C, RH in %, vapor pressure in hPa, absolute humidity in g/m³.
+// Reject invalid readings; dew point is undefined at RH=0.
+// The calculation range is not a heater safety limit.
+function humidityMetrics(t,rh,valid){
+ if(!valid||!Number.isFinite(t)||!Number.isFinite(rh)||t < -40||t > 80||rh < 0||rh > 100)
+  return {ah:null,dew:null};
+ const e=6.112*Math.exp(17.62*t/(243.12+t))*rh/100;
+ const ah=216.7*e/(273.15+t);
+ if(e===0)return {ah,dew:null};
+ const gamma=Math.log(e/6.112);
+ return {ah,dew:243.12*gamma/(17.62-gamma)};
+}
+function metricText(value,unit){
+ return Number.isFinite(value)?value.toFixed(1)+' '+unit:'--';
+}
+
 let last=0,editing=false,syncPending=false,busy=false;
 const options=[[0,0],[45,360],[50,480],[45,480]];
 function userEdited(){editing=true;}
@@ -204,6 +225,9 @@ async function refresh(){
   const d=await r.json();
   el('air').textContent=d.air_valid?d.air_c.toFixed(1)+' °C':'--';
   el('rh').textContent=d.air_valid?d.rh.toFixed(1)+' %':'--';
+  const humidity=humidityMetrics(d.air_c,d.rh,d.air_valid);
+  el('ah').textContent=metricText(humidity.ah,'g/m³');
+  el('dew').textContent=metricText(humidity.dew,'°C');
   el('ntc').textContent=d.ntc_valid?d.ntc_c.toFixed(1)+' °C':'--';
   el('ntcR').textContent=d.ntc_valid
     ? (d.ntc_ohms/1000).toFixed(2)+' kΩ · Vishay nominale'
@@ -226,6 +250,7 @@ async function refresh(){
    el('connectionDot').style.background='#ffc475';
    el('age').textContent='Collegamento NON AGGIORNATO';
    el('heat').textContent='NON AGGIORNATO';
+   el('ah').textContent='--';el('dew').textContent='--';
    el('save').disabled=true;el('stop').disabled=true;
   }
  }

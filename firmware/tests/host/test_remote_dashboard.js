@@ -52,3 +52,20 @@ assert.match(src,/RemoteControlPolicy::valid\(command\)/);
 assert.match(src,/RemoteControlPolicy::canStop/);
 assert.match(src,/p->stopPending=true/);
 console.log('PASS authenticated LAN settings and STOP UI; no remote START, manual override, same-origin controls');
+
+// The actual inline script must reproduce measured CSV psychrometrics.
+const humidity=(t,rh,valid)=>vm.runInContext('humidityMetrics('+t+','+rh+','+valid+')',ctx);
+let measured=humidity(49.23,32.65,true);
+assert.ok(Math.abs(measured.ah-26.0707706)<0.0001);
+assert.ok(Math.abs(measured.dew-28.4824632)<0.0001);
+measured=humidity(18.95,56.09,true);
+assert.ok(Math.abs(measured.ah-9.0933408)<0.0001);
+assert.ok(Math.abs(measured.dew-9.9963821)<0.0001);
+assert.equal(humidity(50,0,true).ah,0);
+assert.equal(humidity(50,0,true).dew,null);
+for(const args of [[50,101,true],[50,-1,true],[50,20,false],[NaN,20,true],[Infinity,20,true],[90,20,true]]){
+ const invalid=humidity(...args);
+ assert.equal(invalid.ah,null);assert.equal(invalid.dew,null);
+}
+console.log('PASS display-only absolute humidity and dew point, invalid/zero RH cases');
+for(const id of ['ah','dew'])assert.match(html,new RegExp('id="'+id+'"'));
