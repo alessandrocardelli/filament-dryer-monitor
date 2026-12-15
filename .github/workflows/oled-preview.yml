@@ -4,6 +4,11 @@ on:
     branches: [experiment/step10-heater-diagnostics-air25-2026-10-28]
     paths: [firmware/**, tools/oled_preview/**, .github/workflows/oled-preview.yml]
   workflow_dispatch:
+    inputs:
+      spatial_study:
+        description: Render preview-only spacing study (not firmware)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -12,8 +17,15 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Apply preview-only spatial study in disposable checkout
+        if: ${{ inputs.spatial_study || contains(github.event.head_commit.message, '[oled-study]') }}
+        run: python3 tools/oled_preview/spatial_study.py
       - name: Render actual Ui.h with pinned U8g2
         run: bash tools/oled_preview/run.sh "$RUNNER_TEMP/oled-preview"
+      - name: Record overlay diff and source hash
+        run: |
+          git diff -- firmware/Ui.h > "$RUNNER_TEMP/oled-preview/study.patch"
+          sha256sum firmware/Ui.h > "$RUNNER_TEMP/oled-preview/ui-source.sha256"
       - name: Archive actual framebuffers and self-contained gallery
         if: success()
         uses: actions/upload-artifact@v4

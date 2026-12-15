@@ -79,7 +79,7 @@ On 1 November the operator reported persistence and START/STOP functioning with 
 - AIR rose only49.61→49.82°C between50–60min: near-plateau in those conditions, not a global ceiling. Ambient ~16°C is the operator's retrospective estimate, not an independent trace; initial AIR17.13°C was inside the box. A guaranteed ambient25°C prediction is unsupported.
 - Exact board image and CSV metadata remain uncertain; flash use is95%. Do not reconstruct missing observations retroactively.
 
-**Next action:** operator visual review of actual UI9.2 screenshots; use Arduino IDE only after acceptance and firmware CI success. No dedicated heated test required. Preserve all control settings.
+**Next action:** UI9.2 rejected on visual density; assess preview-only spatial layout study before any firmware implementation. No upload or physical test.
 
 ## Current experimental UI6 — verified source and limited physical J7 confirmation; 26 November
 
