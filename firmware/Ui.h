@@ -235,12 +235,6 @@ class Ui {
     display_.drawPixel(x+6, y+9);
   }
 
-  void clockIcon(int x, int y) {
-    display_.drawCircle(x+4,y+4,4);
-    display_.drawVLine(x+4,y+1,4);
-    display_.drawHLine(x+4,y+4,3);
-  }
-
   static void hhmm(char *buf, size_t size, uint32_t seconds, bool roundUp) {
     const uint32_t m = (seconds + (roundUp ? 59UL : 0UL)) / 60UL;
     snprintf(buf, size, "%02lu:%02lu", static_cast<unsigned long>(m / 60UL),
@@ -279,7 +273,7 @@ class Ui {
     display_.drawHLine(3, 39, 122);
     char profile[24], time[12];
     snprintf(profile, sizeof(profile), "%s %d°C",
-             cycle.material==MaterialProfile::Manual ? "Manuale" : MaterialPresets::label(cycle.material),
+             cycle.material==MaterialProfile::Manual ? "Man." : MaterialPresets::label(cycle.material),
              cycle.targetTempC);
     hhmm(time, sizeof(time), static_cast<uint32_t>(cycle.durationMinutes)*60UL, false);
     if (heaterLocked) {
@@ -376,8 +370,9 @@ class Ui {
     text(3, 62, 65, heatStatus(heaterLocked, heaterOn, pulsePhase, waitReason),
          u8g2_font_7x13_tf);
     hhmm(time, sizeof(time), remainingSeconds, true);
-    clockIcon(68,53);
-    text(79, 62, 46, time, u8g2_font_logisoso18_tn, Align::Right, u8g2_font_logisoso16_tn);
+    // Reserve a fixed field for every possible 00:00..12:00 value.
+    // The host preview verifies the width of all 721 minute strings.
+    text(70, 62, 55, time, u8g2_font_logisoso16_tn, Align::Right, u8g2_font_logisoso16_tn);
   }
 
   void drawSystem(const PersistentSettings &settings, const SensorSnapshot &sensor,

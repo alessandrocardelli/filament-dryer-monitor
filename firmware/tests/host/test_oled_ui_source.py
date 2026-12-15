@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UI9.1 host source contract. No ESP32 or heater; actual font compile is CI."""
+"""UI9.2 host source contract. No ESP32 or heater; actual font compile is CI."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[3]
 ui = (root / "firmware/Ui.h").read_text()
@@ -32,5 +32,7 @@ assert 'else if (next != AppState::Drying)\n    safety.stop();' in app
 assert 'buzzer.playStartup(millis());' in app
 assert 'buzzer.playComplete(nowMs);' in app
 assert 'buzzer.playCommissionFaultOnce(nowMs);' in app
-print("PASS UI9.1 presentation contract: actual values, live fault mapping, cooldown, no obsolete prompts; no physical test")
+print("PASS UI9.2 presentation contract: actual values, live fault mapping, cooldown, no obsolete prompts; no physical test")
 
+
+assert 'text(70, 62, 55, time, u8g2_font_logisoso16_tn' in ui
