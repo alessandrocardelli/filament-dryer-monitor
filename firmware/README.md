@@ -1,5 +1,7 @@
 # Filament Dryer Monitor firmware
 
+> **Current firmware — use `develop`, not `main`.** In Arduino IDE open [`develop/firmware/firmware.ino`](https://github.com/alessandrocardelli/filament-dryer-monitor/blob/develop/firmware/firmware.ino). The expected splash/build ID is `HOT-261215-UI10`. `main` is the non-heating reference; it does not contain the current preset/thermal settings UI. This branch is heater-capable but software verification is not autonomous heating qualification.
+
 This branch contains **HEATER-capable experimental firmware**. `main` remains the SAFE BRING-UP non-heating reference. See [PROJECT_STATE](../docs/PROJECT_STATE.md) for current source, physical evidence and installed-image uncertainty.
 
 ## Implemented
@@ -20,9 +22,9 @@ This branch contains **HEATER-capable experimental firmware**. `main` remains th
 
 The historical D025 non-heating bring-up policy was 25kHz, 100% for1s then40%, OFF at stop/completion/fault. It is not this branch's selected heating policy. The experimental path commands100%, with5s prerun and90s post-heat cooling; these provisional settings are not qualified FAN AUTO specifications or measured airflow.
 
-`kHeaterStep09TrialMode=true` selects a real GPIO19 heater-control path **before** the production approval checks in `SafetyController`. Therefore `kHeaterOutputEnabled=false` does not make this branch heater-off. The selected D030 90/85 profile controls raw NTC resistance; its90°C Sanwa-equivalent point is estimated. See [D030](../docs/DECISIONS.md) and [current state](../docs/PROJECT_STATE.md), not historical upload instructions.
+`kHeaterStep09TrialMode=true` selects a real GPIO19 heater-control path **before** the production approval checks in `SafetyController`. Therefore `kHeaterOutputEnabled=false` does not make this branch heater-off. The active experimental path uses the nominal Vishay NTC Celsius conversion and four operator-editable NVS thresholds (NTC pause/rearm/hard fault, AIR hard fault; D032–D034). Unset or incoherent limits block START. D030's earlier raw-ohm profile is historical, not the live controller. See [current state](../docs/PROJECT_STATE.md).
 
-The separate product controller is disabled, its approvals false and operational limits unconfigured. No physical90/85 qualification or unattended approval follows from CI. Existing series TCO105 remains unchanged. Boot/STANDBY force heater OFF; an explicit cycle can request experimental heating subject to interlocks.
+The separate product controller is disabled, its approvals false and operational limits unconfigured. No unattended qualification follows from CI. The operator reported replacing the series TCO on 6 Dec; actual marking, mounting and body temperature remain unverified. Boot/STANDBY force heater OFF; an explicit cycle can request experimental heating subject to interlocks.
 
 Implemented experimental services include advisory material presets, live telemetry, CSV/LittleFS history, 12h host-tested logging and authenticated LAN STANDBY settings/STOP with no remote START. These have different software/operator/physical evidence levels in PROJECT_STATE.
 
@@ -34,7 +36,8 @@ ESP32 Preferences/NVS stores:
 - last duration;
 - selected advisory material profile (optional NVS `mat`, existing schema);
 - buzzer volume;
-- key-click preference.
+- key-click preference;
+- four thermal limits (NVS keys `nPause`, `nRearm`, `nFault`, `aFault`), zero meaning unconfigured.
 
 The store avoids writes when values have not changed. Active/running-cycle state is not persisted and must not auto-resume after reset/power loss.
 

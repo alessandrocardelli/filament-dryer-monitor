@@ -1,7 +1,7 @@
 name: "HOT UI10 OLED redesign and existing HEATER experiment"
 on:
   push:
-    branches: [experiment/step10-heater-diagnostics-air25-2026-10-28]
+    branches: [develop]
     paths: [firmware/**, .github/workflows/step10-heater-diagnostic-ci.yml]
   pull_request:
     branches: [main]

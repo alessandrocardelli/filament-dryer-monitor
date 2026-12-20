@@ -1,7 +1,7 @@
 name: OLED framebuffer preview (native U8g2)
 on:
   push:
-    branches: [experiment/step10-heater-diagnostics-air25-2026-10-28]
+    branches: [develop]
     paths: [firmware/**, tools/oled_preview/**, .github/workflows/oled-preview.yml]
   workflow_dispatch:
 permissions:
