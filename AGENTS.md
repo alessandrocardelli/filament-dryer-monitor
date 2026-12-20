@@ -35,6 +35,7 @@ Do not silently revisit or replace an established decision. If new primary-sourc
 
 ## Safety and branch discipline
 
+- **Active firmware branch: `develop`.** For current firmware development and any separately agreed Arduino IDE upload, use `develop/firmware/firmware.ino`, not `main` or the former STEP10 branch name. Verify the branch, HEAD, and expected build ID before every upload instruction. `main` is a non-heating reference only; never merge heater code into it without separate approval and qualification.
 - Read `docs/PROJECT_STATE.md` for the single current checkpoint; dated protocols and old handoffs are historical evidence, not a work queue.
 - `main` is the non-heating reference. HEATER-capable experiments stay on the single active experimental branch named in PROJECT_STATE, isolated from main until separately approved and qualified.
 - Do not change heater flags, limits, interlocks, calibration or approved decisions to resolve a merge. Test software separately from hardware; a successful build, CI or merge never constitutes a physical PASS.

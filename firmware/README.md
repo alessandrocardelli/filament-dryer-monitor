@@ -1,5 +1,7 @@
 # Filament Dryer Monitor firmware
 
+> **Reference only — not the current firmware.** For the current sketch use [`develop/firmware/firmware.ino`](https://github.com/alessandrocardelli/filament-dryer-monitor/blob/develop/firmware/firmware.ino), not this copy.
+
 Current application phase: **SAFE BRING-UP with real fan control**.
 
 ## Implemented

@@ -1,6 +1,6 @@
 # Main priority — retain the non-heating reference
 
-For ongoing experimental development use the active branch's [PROJECT_STATE](https://github.com/alessandrocardelli/filament-dryer-monitor/blob/experiment/step10-heater-diagnostics-air25-2026-10-28/docs/PROJECT_STATE.md) and [TODO](https://github.com/alessandrocardelli/filament-dryer-monitor/blob/experiment/step10-heater-diagnostics-air25-2026-10-28/docs/TODO.md). This main document does not prescribe an experimental upload or thermal test. No experimental code integration is authorized.
+For ongoing experimental development use the active branch's [PROJECT_STATE](https://github.com/alessandrocardelli/filament-dryer-monitor/blob/develop/docs/PROJECT_STATE.md) and [TODO](https://github.com/alessandrocardelli/filament-dryer-monitor/blob/develop/docs/TODO.md). This main document does not prescribe an experimental upload or thermal test. No experimental code integration is authorized.
 
 Reason: main and the experimental branch have different roles; duplicating an experimental checkpoint here previously presented an already superseded N8580 trial as pending.
 
